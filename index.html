@@ -133,7 +133,14 @@ body.inside #land{opacity:0;visibility:hidden}
 #venue{position:fixed;inset:0;background:#0d0e12;opacity:0;visibility:hidden;display:none;transition:opacity .8s ease}
 body.inside #venue{opacity:1;visibility:visible}
 #vp{position:absolute;left:0;top:0;bottom:0;right:0;overflow:hidden;transition:right .5s ease,bottom .5s ease;cursor:grab;touch-action:pan-y}
-#world{position:absolute;width:0;height:0;transform-style:preserve-3d}
+#world{position:absolute;left:0;top:0;width:0;height:0}
+#ph{position:absolute;left:0;top:0;width:1448px;height:1086px;transform-origin:0 0;will-change:transform}
+#hall{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.cg{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,200,120,.5),rgba(255,170,80,.18) 45%,rgba(255,170,80,0) 70%);mix-blend-mode:screen;pointer-events:none;animation:fl 3.4s ease-in-out infinite}
+@keyframes fl{0%,100%{opacity:.55;transform:scale(.94)}35%{opacity:1;transform:scale(1.04)}60%{opacity:.7;transform:scale(.98)}80%{opacity:.95;transform:scale(1.02)}}
+@media (prefers-reduced-motion:reduce){.cg{animation:none;opacity:.8}}
+.gal{display:grid;gap:10px;margin:6px 0 4px}
+.gal img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 8px 22px rgba(68,82,0,.18)}
 #shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5) 100%)}
 .hs{position:absolute;left:0;top:0;width:48px;height:48px;margin:-24px 0 0 -24px;border:2px solid rgba(253,246,228,.95);border-radius:50%;background:var(--lime);color:var(--olive2);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 0 24px 6px rgba(205,216,95,.45)}
 .hs svg{width:22px;height:22px}
@@ -149,7 +156,7 @@ body.open .hs:not(.on){opacity:.55;transform-origin:center}
 .tip{position:absolute;left:50%;top:92px;transform:translateX(-50%);max-width:calc(100% - 32px);padding:9px 18px;border-radius:999px;background:rgba(20,22,10,.78);color:var(--cream);font-size:14px;text-align:center;transition:opacity .4s;pointer-events:none}
 </style>
 <section id="venue" aria-label="Inside the venue">
-  <div id="vp"><div id="world"></div><div id="shade"></div><div id="spots"></div></div>
+  <div id="vp"><div id="world"><div id="ph"><img id="hall" src="images/hall.jpg" width="1448" height="1086" alt="Inside the hall: a warm, living-room style space with a rug, sofas, chairs in a circle, a keyboard and guitar, candles and plants" draggable="false"><i class="cg" style="left:52.6%;top:79%;width:70px;height:70px;margin:-35px 0 0 -35px;animation-delay:-0.0s"></i><i class="cg" style="left:50%;top:59.5%;width:80px;height:80px;margin:-40px 0 0 -40px;animation-delay:-0.7s"></i><i class="cg" style="left:45%;top:52.5%;width:60px;height:60px;margin:-30px 0 0 -30px;animation-delay:-1.4s"></i><i class="cg" style="left:92.4%;top:48.5%;width:60px;height:60px;margin:-30px 0 0 -30px;animation-delay:-2.1s"></i><i class="cg" style="left:72.5%;top:46.8%;width:150px;height:150px;margin:-75px 0 0 -75px;animation-delay:-2.8s"></i><i class="cg" style="left:82%;top:46.5%;width:130px;height:130px;margin:-65px 0 0 -65px;animation-delay:-3.5s"></i><i class="cg" style="left:97%;top:44.7%;width:170px;height:170px;margin:-85px 0 0 -85px;animation-delay:-4.2s"></i><i class="cg" style="left:35%;top:41%;width:60px;height:60px;margin:-30px 0 0 -30px;animation-delay:-4.9s"></i></div></div><div id="shade"></div><div id="spots"></div></div>
   <div class="tip" id="tip">Tap a glowing light to explore. Drag to look around.</div>
 </section>
 
@@ -422,18 +429,18 @@ const EVENTS=[
  {d:'2027-10-23',url:''}];
 const ACRO=[['R','Rooted in the Word'],['E','Enlarged by grace'],['H','Home for every soul'],['O','Overflowing with living water'],['B','Built on Christ'],['O','Open doors for all'],['T','Transformed by truth'],['H','His presence, our wellspring']];
 const SPOTS=[
- {id:'vision',short:'Vision',label:'Welcome booth',kind:'Our vision',p:[1840,-150,600],cam:[1480,-185,470],
+ {id:'vision',short:'Vision',label:'Our vision',kind:'Our vision',p:[.77,.455],zoom:2.1,
   html:`<h2>Altars rebuilt. Hearts on fire for God.</h2><p>The Rehoboth Experience is an intimate, interdenominational gathering centred on the Word, worship and prayer, meeting quarterly from 2027.</p><p>Our vision is to bring believers together, whatever their denomination, into intimate fellowship with God: hearts awakened, spiritual passion rekindled, and a deeper hunger for His presence cultivated.</p><h3>What we are here to do</h3><ul class="list"><li>Restore and rebuild personal and family altars</li><li>Stir up spiritual fervency</li><li>Cultivate a renewed hunger for the things of God</li></ul><h3>What REHOBOTH stands for</h3><ul class="acro">${ACRO.map(([l,t])=>`<li><b>${l}</b><span>${t}</span></li>`).join('')}</ul><h3>Where His Word becomes our wellspring</h3><blockquote>“And he called the name of it Rehoboth; and he said, For now the LORD hath made room for us, and we shall be fruitful in the land.”<footer>Genesis 26:22 (KJV)</footer></blockquote><blockquote>“The water that I shall give him shall be in him a well of water springing up into everlasting life.”<footer>John 4:14 (KJV)</footer></blockquote><blockquote>“In the last day, that great day of the feast, Jesus stood and cried, saying, If any man thirst, let him come unto me, and drink.”<footer><a href="https://www.biblegateway.com/verse/en/John%207%3A37" target="_blank" rel="noopener">John 7:37 (KJV)</a></footer></blockquote><p>Prayer, worship and the study of God’s Word are not only for church services. They belong in our daily lives and in our homes.</p><div class="contact"><h3>Contact the team</h3><p>Questions, or want to serve with us? Write to the Rehoboth team.</p><div class="row"><a class="evb" href="mailto:hello@therehobothexperience.org">Email the team</a><button type="button" class="evb alt" id="copyHello">Copy address</button></div><p class="note"><strong>hello@therehobothexperience.org</strong></p><p class="pfmsg" id="helloMsg" role="status"></p></div><div class="goal">Ultimately, the goal of The Rehoboth Experience is <b>JESUS</b>.</div>`},
- {id:'seat',short:'Your seat',label:'Your seat',kind:'Save your seat',p:[810,-95,672],cam:[810,-215,400],
+ {id:'seat',short:'Your seat',label:'Your seat',kind:'Save your seat',p:[.71,.54],zoom:2,
   html:`<h2>Gatherings in 2027</h2><p class="lead">This seat is saved for you. Pick a date and come and make yourself at home in His presence.</p><div id="calMount"></div><p class="note">Every gathering is on a Saturday. Doors open at 5:30pm.</p>`},
- {id:'worship',short:'Worship',label:'Microphone',kind:'Worship',p:[880,-165,1081],cam:[880,-175,800],
+ {id:'worship',short:'Worship',label:'Worship',kind:'Worship',p:[.3,.52],zoom:2.1,
   html:`<h2>Worship that rekindles the fire</h2><p>No stage and no performance. Worship happens at floor level, among everyone. We want a fire that lasts beyond the gathering, so keep worshipping with us at home.</p><div class="soc">${socialHTML()}</div>`},
- {id:'prayer',short:'Prayer',label:'Prayer corner',kind:'Prayer and the family altar',p:[940,-30,140],cam:[940,-210,430],
+ {id:'prayer',short:'Prayer',label:'Prayer corner',kind:'Prayer and the family altar',p:[.54,.79],zoom:2.2,
   html:`<h2>Keep the fire burning</h2><p>Share a prayer point and our prayer team will stand with you in prayer.</p><blockquote>“The effectual fervent prayer of a righteous man availeth much.”<footer>James 5:16 (KJV)</footer></blockquote><div id="prayMount"></div><blockquote>“Again I say unto you, That if two of you shall agree on earth as touching any thing that they shall ask, it shall be done for them of my Father which is in heaven.”<footer>Matthew 18:19 (KJV)</footer></blockquote>`},
- {id:'cafe',short:'Fellowship',label:'Tea & coffee',kind:'Unity and fellowship',p:[1720,-95,50],cam:[1700,-175,340],
+ {id:'cafe',short:'Fellowship',label:'Fellowship',kind:'Unity and fellowship',p:[.73,.75],zoom:1.9,
   html:`<h2>One body, many churches</h2><p>The Rehoboth Experience is intentionally interdenominational, bringing believers together around our common faith in Jesus Christ.</p><p>It is not another church or denomination, and it will never draw you away from your local assembly. It is here to complement the local church by strengthening believers in their walk with God and in the spiritual health of their homes.</p>`},
- {id:'visit',short:'Visit',label:'Entrance',kind:'Plan your visit',p:[1995,-150,435],cam:[1640,-175,440],
-  html:`<h2>Welcome</h2><dl><dt>What</dt><dd>An evening of Word, worship and prayer</dd><dt>When</dt><dd>Quarterly on Saturdays. Doors open at 5:30pm.</dd><dt>Who</dt><dd>Believers from every church and denomination, and their families</dd><dt>Where</dt><dd>Venue address to be announced</dd></dl><p><button type="button" class="evb" id="toDates">See the dates and book</button></p><h3>Why the hall feels like home</h3><p>We meet in a hall set up with the warmth of a living room, on purpose. When you meet God in a room that looks like your own, you go home knowing your living room can also be a place of prayer, worship and divine encounter.</p><p class="note">Add the venue address and contact details before sharing this page.</p>`}
+ {id:'visit',short:'Visit',label:'Welcome',kind:'Plan your visit',p:[.47,.47],zoom:2.1,
+  html:`<h2>Welcome</h2><dl><dt>What</dt><dd>An evening of Word, worship and prayer</dd><dt>When</dt><dd>Quarterly on Saturdays. Doors open at 5:30pm.</dd><dt>Who</dt><dd>Believers from every church and denomination, and their families</dd><dt>Where</dt><dd>Venue address to be announced</dd></dl><p><button type="button" class="evb" id="toDates">See the dates and book</button></p><h3>Why the hall feels like home</h3><p>We meet in a hall set up with the warmth of a living room, on purpose. When you meet God in a room that looks like your own, you go home knowing your living room can also be a place of prayer, worship and divine encounter.</p><h3>The hall</h3><div class="gal"><img src="images/hall-circle.jpg" alt="The hall from the other side, with chairs in a circle around the rug" loading="lazy"><img src="images/hall-curtains.jpg" alt="The hall with soft white curtains along the walls" loading="lazy"></div><p class="note">Artist’s impression of how the hall will be set up. Add the venue address and contact details before sharing this page.</p>`}
 ];
 function socialHTML(){const yt='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>',ig='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor"/></svg>';
  const tile=(url,ic,t,sub)=>url?`<a class="sl" href="${url}" target="_blank" rel="noopener">${ic}<span><b>${t}</b><small>${sub}</small></span><i aria-hidden="true">›</i></a>`:`<span class="sl off">${ic}<span><b>${t}</b><small>Link coming soon</small></span></span>`;
@@ -443,78 +450,13 @@ function eventsHTML(){const today=new Date();today.setHours(0,0,0,0);let nextDon
   const mon=dt.toLocaleDateString('en-GB',{month:'short'}),full=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
   const btn=past?'':ev.url?`<a class="evb" href="${ev.url}" target="_blank" rel="noopener">Book on Eventbrite</a>`:`<span class="evb off">Booking link coming soon</span>`;
   return `<li class="ev${isNext?' next':''}${past?' past':''}"><div class="evd" aria-hidden="true"><b>${d}</b><span>${mon}</span></div><div class="evi"><strong>${full}</strong><span>Doors open 5:30pm</span>${isNext?'<em class="tag">Next gathering</em>':''}${past?'<em class="tag">Has taken place</em>':''}${btn}</div></li>`}).join('')}
-const W=$('#world'),vp=$('#vp');
-function disk(x,z,r,bg,y){el(W,'f',2*r,2*r,`translate3d(${x-r}px,${-(y||1)}px,${z-r}px) rotateX(90deg)`,bg,{borderRadius:'50%'})}
-function rect(x,z,w,d,bg,y,ex){el(W,'f',w,d,`translate3d(${x}px,${-(y||1)}px,${z}px) rotateX(90deg)`,bg,ex)}
-const H=300;
-rect(0,0,2000,1200,'repeating-linear-gradient(0deg,#3b3731 0 18px,#36322d 18px 19px,#403b34 19px 37px,#34302b 37px 38px)',0);
-const ce=el(W,'f',2000,1200,`translate3d(0px,${-H}px,1200px) rotateX(-90deg)`,'#16171b');
-for(let x=100;x<2000;x+=290)for(let z=150;z<1200;z+=300)el(ce,'d',60,60,null,'#22232a',{left:x+'px',top:z+'px'});
-function wall(tf,w,bg){const g=grp(W,tf);el(g,'v',w,H,null,bg);return g}
-const back=wall(`translate3d(2000px,${-H}px,1200px) rotateY(180deg)`,2000,'#1c1d22');
-const front=wall(`translate3d(0px,${-H}px,0px)`,2000,'linear-gradient(#2c2f35,#34373e)');
-const left=wall(`translate3d(0px,${-H}px,1200px) rotateY(90deg)`,1200,'linear-gradient(#2a2c32,#31343a)');
-const right=wall(`translate3d(2000px,${-H}px,0px) rotateY(-90deg)`,1200,'linear-gradient(#2e3137,#363940)');
-function on(g,u,t,w,h,bg,ex){return el(g,'d',w,h,'translateZ(1px)',bg,Object.assign({left:u+'px',top:t+'px'},ex||{}))}
-on(back,830,40,1200,260,'radial-gradient(ellipse at 50% 100%,rgba(140,80,30,.55),rgba(140,80,30,0) 70%)');
-on(back,1410,80,470,140,'repeating-linear-gradient(0deg,#2a2b31 0 7px,#18191d 7px 10px)');
-on(back,1140,95,100,58,'#0b0c10',{border:'3px solid #050506',boxShadow:'0 0 30px rgba(140,170,220,.25)'});
-[60,70,50,64].forEach((w,i)=>on(back,1190-w/2,106+i*11,w,5,'#dfe7f2',{borderRadius:'3px',opacity:.85,transform:'translateZ(2px)'}));
-on(back,770,90,250,110,'repeating-linear-gradient(90deg,#3d434b 0 10px,#33383f 10px 14px)');
-for(let s=0;s<5;s++)for(let k=0;k<=18;k++){const t=k/18;on(back,150+s*350+350*t,40+48*Math.sin(Math.PI*t),6,6,'#fff1c8',{borderRadius:'50%',boxShadow:'0 0 10px 4px rgba(255,200,110,.75)',transform:'translateZ(3px)'})}
-[[380,640],[700,960]].forEach(([a,b])=>on(front,a*2.02,95,(b-a)*2.02,95,'repeating-linear-gradient(0deg,#5c6670 0 5px,#4a535c 5px 7px)'));
-[50,150,250].forEach(v=>on(left,1200-(v*2.04+80),60,80,200,'#4d5259'));
-on(right,370,60,130,210,'linear-gradient(90deg,#8a5a2e,#9c6a38 49%,#5a3a1e 49% 51%,#9c6a38 51%,#8a5a2e)');
-on(right,415,30,40,16,'#1f7a3a',{boxShadow:'0 0 10px rgba(40,200,90,.6)'});
-const glow=(x,z,r,a)=>disk(x,z,r,`radial-gradient(circle,rgba(255,180,90,${a}) 0%,rgba(255,180,90,0) 70%)`,2);
-disk(810,900,135,'radial-gradient(circle,#7a5a40 0 62%,#94714f 62% 66%,#6d4f38 66%)',3);
-rect(560,1010,500,140,'#4a3c35',3,{borderRadius:'14px'});
-rect(730,40,410,190,'#3b3346',3,{borderRadius:'18px'});
-rect(300,520,1020,560,'radial-gradient(ellipse at 50% 70%,rgba(255,170,80,.28),rgba(255,170,80,0) 70%)',2);
-function lamp(x,z){glow(x,z,230,.32);box(W,x-2,0,z-2,4,150,4,'#18181c');box(W,x-14,0,z-14,28,3,28,'#18181c');
- box(W,x-23,140,z-23,46,36,46,{c:'#f7dcaa',top:'#fff3d6',front:'#f7d9a2',side:'#efcb8e',back:'#f2d39a'},{boxShadow:'0 0 40px 14px rgba(255,190,100,.35)'})}
-[[250,960],[260,600],[600,450],[1030,450],[1330,600],[1360,960],[1420,380],[1420,560],[1900,820],[1560,1100]].forEach(p=>lamp(...p));
-const LEAF=[0,1,2].map(v=>{let s=97+v*31;const r=()=>(s=s*16807%2147483647)/2147483647;let p='';for(let i=0;i<17;i++){const a=R(-165+r()*150),L=38+r()*30,x=55+Math.cos(a)*L,y=128+Math.sin(a)*L*1.35,mx=(55+x)/2,my=(128+y)/2,c=['#4e7a52','#5e8c61','#3f6644','#78a36f'][i%4];p+=`<path d='M55 128Q${(mx+10).toFixed(1)} ${(my-9).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}Q${(mx-10).toFixed(1)} ${(my+7).toFixed(1)} 55 128Z' fill='${c}'/>`}
- return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 140'>${p}</svg>`)}") center/contain no-repeat`});
-function plant(x,z,s,v){box(W,x-20*s,0,z-20*s,40*s,44*s,40*s,'#6b5a48');const bg=LEAF[v%3];
- el(W,'v',110*s,140*s,`translate3d(${x-55*s}px,${-172*s}px,${z}px)`,bg);el(W,'v',110*s,140*s,`translate3d(${x}px,${-172*s}px,${z-55*s}px) rotateY(-90deg)`,bg)}
-[80,230,700,840,980,1120].forEach((z,i)=>plant(1420,z,1,i));plant(60,1130,1.25,1);plant(60,560,1.15,2);
-box(W,1115,0,400,36,H,36,'#6a6e76');box(W,1600,0,760,36,H,36,'#5a5e66');
-for(let k=0;k<44;k++){const a=k*.9;el(W,'v',5,5,`translate3d(${1133+22*Math.cos(a)}px,${-20-k*6.4}px,${418+22*Math.sin(a)}px)`,'#fff1c8',{borderRadius:'50%',boxShadow:'0 0 8px 3px rgba(255,200,110,.75)'})}
-box(W,640,0,1080,6,80,6,'#111');box(W,600,80,1060,140,10,40,{c:'#1a1b20',top:'linear-gradient(#1a1b20 0 30%,#dcd8cf 30% 75%,#1a1b20 75%)'});
-el(W,'v',46,110,'translate3d(790px,-112px,1095px)','radial-gradient(ellipse at 50% 72%,#b07a44 0 34%,transparent 35%),radial-gradient(ellipse at 50% 46%,#b07a44 0 26%,transparent 27%),linear-gradient(90deg,transparent 46%,#5a3a1e 46% 54%,transparent 54%)');
-[880,950].forEach(x=>{box(W,x-1,0,1080,3,150,3,'#15161a');box(W,x-3,150,1078,6,14,6,'#2a2b30')});
-[520,1100].forEach(x=>{box(W,x-2,0,1100,4,120,4,'#111');box(W,x-25,120,1085,50,70,36,'#121317')});
-box(W,755,0,870,110,38,60,'#7a5a3e');
-[[770,885,16],[786,905,11],[850,884,13],[866,900,18]].forEach(([x,z,h])=>{box(W,x-4,38,z-4,8,h,8,'#f2e8d6',{boxShadow:'0 0 18px 8px rgba(255,190,100,.45)'});el(W,'v',6,9,`translate3d(${x-3}px,${-48-h}px,${z}px)`,'radial-gradient(ellipse,#fff3c4 0 30%,#ffb34a 60%,transparent 72%)')});
-rect(795,880,42,30,'#efe6d4',39);
-[[760,70],[840,70],[920,70],[1000,70],[760,160],[1000,160]].forEach(([x,z])=>box(W,x,0,z,56,16,50,'#9c86b5'));
-[[880,170],[920,175]].forEach(([x,z])=>box(W,x,0,z,6,10,6,'#f2e8d6',{boxShadow:'0 0 14px 6px rgba(255,190,100,.5)'}));
-function sofa(cx,cz,phi,col){const g=grp(W,`translate3d(${cx}px,0px,${cz}px) rotateY(${phi}deg)`);
- box(g,-100,0,-45,200,42,90,col);box(g,-100,42,22,200,40,23,col);box(g,-100,42,-45,18,22,90,shade(col,.92));box(g,82,42,-45,18,22,90,shade(col,.92));
- [-80,-27,26].forEach(x=>box(g,x+1,42,-40,52,8,60,shade(col,1.08)));box(g,-70,50,8,34,30,12,'#e9e1d3');box(g,36,50,8,34,30,12,'#cdd85f')}
-function armc(cx,cz,phi,col){const g=grp(W,`translate3d(${cx}px,0px,${cz}px) rotateY(${phi}deg)`);
- box(g,-45,0,-42,90,42,84,col);box(g,-45,42,20,90,40,22,col);box(g,-45,42,-42,16,22,84,shade(col,.92));box(g,29,42,-42,16,22,84,shade(col,.92))}
-function chair(cx,cz,phi){const g=grp(W,`translate3d(${cx}px,0px,${cz}px) rotateY(${phi}deg)`);box(g,-20,0,-18,40,44,36,'#4a4741');box(g,-22,44,-20,44,8,42,'#c88b47');box(g,-22,50,16,44,40,4,'#77726a')}
-const face=t=>Math.atan2(Math.cos(t),-Math.sin(t))*180/Math.PI;
-['#9c6b3c','#5e7f62','#a8957a','#6e4a3a','#9c6b3c'].forEach((c,i)=>{const t=R(35+i*27.5);sofa(810+440*Math.cos(t),1110-440*Math.sin(t),face(t),c)});
-[13,167].forEach(d=>{const t=R(d);armc(810+430*Math.cos(t),1110-430*Math.sin(t),face(t),'#b57f4a')});
-for(let i=0;i<13;i++){const t=R(28+i*124/12);chair(810+575*Math.cos(t),1110-575*Math.sin(t),face(t))}
-box(W,1540,0,20,360,74,60,{c:'#6b5a48',top:'#7d6a56'});[1570,1610].forEach(x=>box(W,x,74,40,26,40,26,'#c9ced6'));
-for(let k=0;k<8;k++)box(W,1660+k*22,74,45,12,10,12,'#e9e1d3');
-function ctable(x,z){glow(x,z,160,.18);box(W,x-3,0,z-3,6,72,6,'#2a2b30');box(W,x-42,72,z-42,84,4,84,'#7d6a56');[[0,-62],[62,0],[0,62],[-62,0]].forEach(([a,b])=>box(W,x+a-20,0,z+b-20,40,46,40,'#6f737e'))}
-ctable(1560,700);ctable(1780,980);
-box(W,1780,0,540,110,100,120,{c:'#445200',top:'#FDF6E4',front:'#3a4600',side:'linear-gradient(#cdd85f 0 14%,#445200 14%)',back:'#3a4600'});
-[555,645].forEach(z=>box(W,1858,0,z,4,230,4,'#2a2b30'));
-const sign=el(W,'v',210,84,'translate3d(1856px,-252px,495px) rotateY(-90deg)','#FDF6E4',{display:'flex',alignItems:'center',gap:'10px',padding:'0 14px',borderBottom:'7px solid #cdd85f',boxSizing:'border-box'});
-sign.innerHTML=`<svg viewBox="0 0 60 70" width="44" height="52" fill="none" stroke="#445200" stroke-width="2.6" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<path d="M${4+i*4} ${50+i*3}V${20+i*3}a14 14 0 0 1 28 0v30"/>`).join('')}<path d="M14 56h30M18 60h30M22 64h32"/></svg><div style="font:800 15px/.92 Archivo,sans-serif;font-stretch:125%;color:#445200;letter-spacing:-.01em"><span style="display:block;color:#9AA627">THE</span>REHOBOTH<br>EXPERIENCE</div>`;
+const vp=$('#vp'),ph=$('#ph'),IW=1448,IH=1086;
 
 /* ---------- venue camera, markers, card ---------- */
-const OVER={x:1760,y:-270,z:250,yaw:122,pitch:15};
+const OVER={x:.5,y:.52,z:1};
 let cam={...OVER},from=null,to=null,t0=0,dur=1,active=-1,look=0,lookT=0,vdrag=null;
 const seen=new Set();
-function aim(pos,tg){const dx=tg[0]-pos[0],dy=tg[1]-pos[1],dz=tg[2]-pos[2];return{x:pos[0],y:pos[1],z:pos[2],yaw:Math.atan2(-dx,-dz)*180/Math.PI,pitch:Math.atan2(dy,Math.hypot(dx,dz))*180/Math.PI}}
-function fly(target,ms){from={...cam};to=target;let dy=to.yaw-from.yaw;while(dy>180)dy-=360;while(dy<-180)dy+=360;to={...to,yaw:from.yaw+dy};t0=performance.now();dur=RM?1:ms;lookT=0}
+function fly(target,ms){from={...cam};to=target;t0=performance.now();dur=RM?1:ms;lookT=0}
 const ease=u=>u<.5?4*u*u*u:1-(-2*u+2)**3/2;
 const spotsEl=$('#spots'),dock=$('#dock');
 SPOTS.forEach((s,i)=>{const b=document.createElement('button');b.className='hs';b.type='button';b.setAttribute('aria-label',`${s.label}: ${s.kind}`);b.innerHTML=icon(s.id)+'<span></span>';b.querySelector('span').textContent=s.label;b.onclick=()=>open(i);spotsEl.appendChild(b);s.btn=b});
@@ -525,16 +467,14 @@ $('#cta').onclick=()=>go(SPOTS.findIndex(x=>x.id==='seat'));
 function frame(now){
  if(to){const u=Math.min(1,(now-t0)/dur),k=ease(u);for(const key in to)cam[key]=from[key]+(to[key]-from[key])*k;if(u>=1)to=null}
  look+=(lookT-look)*.1;
- const w=vp.clientWidth,h=vp.clientHeight,P=Math.max(320,w*.62),yaw=cam.yaw+look,pitch=cam.pitch;
- vp.style.perspective=P+'px';W.style.left=w/2+'px';W.style.top=h/2+'px';
- W.style.transform=`translateZ(${P}px) rotateX(${-pitch}deg) rotateY(${-yaw}deg) translate3d(${-cam.x}px,${-cam.y}px,${-cam.z}px)`;
- const cy=Math.cos(R(-yaw)),sy=Math.sin(R(-yaw)),cp=Math.cos(R(-pitch)),sp=Math.sin(R(-pitch));
- SPOTS.forEach((s,i)=>{const x=s.p[0]-cam.x,y=s.p[1]-cam.y,z=s.p[2]-cam.z,x1=x*cy+z*sy,z1=-x*sy+z*cy,y2=y*cp-z1*sp,z2=y*sp+z1*cp;
-  const sx=w/2+x1*P/-z2,sy2=h/2+y2*P/-z2,ok=-z2>40&&sx>12&&sx<w-12&&sy2>110&&sy2<h-60;
+ const w=vp.clientWidth,h=vp.clientHeight,S=Math.max(w/IW,h/IH)*cam.z,dw=IW*S,dh=IH*S,hx=w/2/dw,hy=h/2/dh;
+ const cx=hx>=.5?.5:Math.max(hx,Math.min(1-hx,cam.x+look)),cy=hy>=.5?.5:Math.max(hy,Math.min(1-hy,cam.y)),tx=w/2-cx*dw,ty=h/2-cy*dh;
+ ph.style.transform=`translate(${tx}px,${ty}px) scale(${S})`;
+ SPOTS.forEach((s,i)=>{const sx=tx+s.p[0]*dw,sy2=ty+s.p[1]*dh,ok=sx>12&&sx<w-12&&sy2>110&&sy2<h-60;
   s.btn.style.transform=`translate(${sx}px,${sy2}px)`;s.btn.style.visibility=ok?'visible':'hidden';s.btn.classList.toggle('on',i===active)});
  if(body.classList.contains('inside'))requestAnimationFrame(frame)}
-vp.addEventListener('pointerdown',e=>{if(e.target.closest('.hs'))return;vdrag={x:e.clientX,l:lookT};vp.setPointerCapture(e.pointerId)});
-vp.addEventListener('pointermove',e=>{if(vdrag)lookT=Math.max(-40,Math.min(40,vdrag.l+(e.clientX-vdrag.x)*.12))});
+vp.addEventListener('pointerdown',e=>{if(e.target.closest('.hs'))return;vdrag={x:e.clientX,l:lookT,dw:IW*Math.max(vp.clientWidth/IW,vp.clientHeight/IH)*cam.z};vp.setPointerCapture(e.pointerId)});
+vp.addEventListener('pointermove',e=>{if(vdrag)lookT=Math.max(-.3,Math.min(.3,vdrag.l-(e.clientX-vdrag.x)/vdrag.dw))});
 vp.addEventListener('pointerup',()=>{vdrag=null});vp.addEventListener('pointercancel',()=>{vdrag=null});
 const tip=$('#tip');let tipT=0;
 function say(msg,ms){tip.textContent=msg;tip.style.opacity=1;clearTimeout(tipT);tipT=setTimeout(()=>{tip.style.opacity=0},ms)}
@@ -546,7 +486,7 @@ function open(i){active=i;const s=SPOTS[i],n=SPOTS.length;body.classList.add('op
  dock.querySelectorAll('[data-i]').forEach(b=>{const j=+b.dataset.i;b.setAttribute('aria-current',j===i);b.classList.toggle('seen',seen.has(j))});
  $('#prog').innerHTML=`Explored <b>${seen.size}</b> of ${n}`;
  tip.style.opacity=0;if(first&&seen.size===n)setTimeout(()=>say('You have explored the whole venue. See you at the gathering.',6000),900);
- fly(aim(s.cam,s.p),1400);$('#close').focus({preventScroll:true})}
+ fly({x:s.p[0],y:s.p[1],z:s.zoom},1400);$('#close').focus({preventScroll:true})}
 function shut(){if(active<0)return;const i=active;active=-1;body.classList.remove('open');dock.querySelectorAll('[data-i]').forEach(b=>b.removeAttribute('aria-current'));fly(OVER,1400);SPOTS[i].btn.focus({preventScroll:true})}
 $('#close').onclick=shut;
 $('#cardBody').addEventListener('click',e=>{if(e.target.closest('#toDates'))open(SPOTS.findIndex(s=>s.id==='seat'))});
@@ -623,7 +563,7 @@ $('#next').onclick=()=>open((active+1)%SPOTS.length);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 
 /* ---------- moving between the well and the venue ---------- */
-function goVenue(){landOn=false;venueEl.style.display='block';void venueEl.offsetWidth;body.classList.add('inside');setTimeout(()=>{if(body.classList.contains('inside'))landEl.style.display='none'},RM?0:900);cam={x:810,y:-1100,z:780,yaw:150,pitch:82};fly(OVER,RM?1:1900);requestAnimationFrame(frame);
+function goVenue(){landOn=false;venueEl.style.display='block';void venueEl.offsetWidth;body.classList.add('inside');setTimeout(()=>{if(body.classList.contains('inside'))landEl.style.display='none'},RM?0:900);cam={x:.5,y:.6,z:1.9};fly(OVER,RM?1:1900);requestAnimationFrame(frame);
  setTimeout(()=>{flash.style.transition='opacity .5s ease';flash.style.opacity='0';jl.classList.add('out');setTimeout(()=>{jl.classList.remove('show','out');clearLight()},620)},RM?0:1900);
  say('Tap a glowing light to explore. Drag to look around.',7000);if(pend>=0){const p=pend;pend=-1;setTimeout(()=>open(p),RM?60:1700)}diving=false;$('#land').classList.remove('diving');if(KB)dock.querySelector('[data-i]').focus({preventScroll:true});else if(document.activeElement)document.activeElement.blur()}
 function leave(e){if(e)e.preventDefault();if(!body.classList.contains('inside'))return;active=-1;landEl.style.display='';void landEl.offsetWidth;body.classList.remove('open','inside');setTimeout(()=>{if(!body.classList.contains('inside'))venueEl.style.display='none'},900);
