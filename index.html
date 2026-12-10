@@ -27,6 +27,23 @@ button{font:inherit}
 .g{position:absolute;left:0;top:0;transform-style:preserve-3d;transform-origin:0 0}
 .d{position:absolute}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* steady layers: stops the nav and the 3D scene re-compositing against each other (flicker) */
+.top,.dock,.cta,#card{transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#world{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#vp{isolation:isolate;transform:translateZ(0)}
+.f,.v,.d{-webkit-backface-visibility:hidden}
+@media (pointer:fine){
+ html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M16%203C16%203%206.5%2014%206.5%2020.2a9.5%209.5%200%200%200%2019%200C25.5%2014%2016%203%2016%203Z%27%20fill%3D%27%23CDD85F%27%20stroke%3D%27%232F3A00%27%20stroke-width%3D%271.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M11.3%2019.5a4.8%204.8%200%200%200%203.4%204.6%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20opacity%3D%27.85%27%2F%3E%3C%2Fsvg%3E") 16 4,auto}
+ a,button,.hs,[role=button],summary,label,select{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2724%27%20rx%3D%2712%27%20ry%3D%274.6%27%20fill%3D%27none%27%20stroke%3D%27%23CDD85F%27%20stroke-width%3D%271.8%27%20opacity%3D%27.95%27%2F%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2724%27%20rx%3D%276%27%20ry%3D%272.3%27%20fill%3D%27none%27%20stroke%3D%27%232F3A00%27%20stroke-width%3D%271.4%27%2F%3E%3Cpath%20d%3D%27M16%202C16%202%209%2010.5%209%2015.2a7%207%200%200%200%2014%200C23%2010.5%2016%202%2016%202Z%27%20fill%3D%27%23FDF6E4%27%20stroke%3D%27%232F3A00%27%20stroke-width%3D%271.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M12.6%2014.8a3.6%203.6%200%200%200%202.5%203.4%27%20fill%3D%27none%27%20stroke%3D%27%238e9a22%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E") 16 4,pointer}
+}
+.splash{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:9999}
+.splash i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:2px solid rgba(205,216,95,.9);box-shadow:0 0 10px rgba(205,216,95,.5);transform:scale(.15);opacity:.95;animation:sring .7s cubic-bezier(.2,.7,.3,1) forwards}
+.splash i:nth-child(2){animation-delay:.09s;border-color:rgba(253,246,228,.8)}
+.splash b{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#e9f2a0;opacity:0;animation:sdrop .7s ease-out forwards}
+@keyframes sring{to{transform:scale(1.5);opacity:0}}
+@keyframes sdrop{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@media (prefers-reduced-motion:reduce){.splash{display:none}}
 </style>
 </head>
 <body>
@@ -147,7 +164,8 @@ body.inside #venue{opacity:1;visibility:visible}
 .hs.seen{background:var(--cream);box-shadow:0 0 16px 3px rgba(253,246,228,.3)}
 .hs.seen::after{display:none}
 .hs.on{background:var(--cream);outline:3px solid var(--lime);outline-offset:3px}
-body.open .hs:not(.on){opacity:.55;transform-origin:center}
+body.open .hs:not(.on){opacity:0;pointer-events:none}
+body.open .tip{opacity:0!important}
 .hs span{position:absolute;left:56px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:6px 12px;border-radius:999px;background:rgba(253,246,228,.96);color:var(--olive);font-size:14px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
 .hs:hover span,.hs:focus-visible span{opacity:1}
 .hs:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
@@ -488,7 +506,7 @@ const SPOTS=[
   html:`<h2>Keep the fire burning</h2><p>Share a prayer point and our prayer team will stand with you in prayer.</p><blockquote>“The effectual fervent prayer of a righteous man availeth much.”<footer>James 5:16 (KJV)</footer></blockquote><div id="prayMount"></div><blockquote>“Again I say unto you, That if two of you shall agree on earth as touching any thing that they shall ask, it shall be done for them of my Father which is in heaven.”<footer>Matthew 18:19 (KJV)</footer></blockquote>`},
  {id:'cafe',short:'Fellowship',label:'Tea & coffee',kind:'Unity and fellowship',p:[1720,-95,50],cam:[1700,-175,340],
   html:`<h2>One body, many churches</h2><p>The Rehoboth Experience is intentionally interdenominational, bringing believers together around our common faith in Jesus Christ.</p><p>It is not another church or denomination, and it will never draw you away from your local assembly. It is here to complement the local church by strengthening believers in their walk with God and in the spiritual health of their homes.</p>`},
- {id:'visit',short:'Visit',label:'Entrance',kind:'Plan your visit',p:[1995,-150,435],cam:[1640,-175,440],
+ {id:'visit',short:'Visit',label:'Entrance',kind:'Plan your visit',p:[1995,-150,435],cam:[1560,-172,425],
   html:`<h2>Welcome</h2><dl><dt>What</dt><dd>An evening of Word, worship and prayer</dd><dt>When</dt><dd>Quarterly on Saturdays. Doors open at 5:30pm.</dd><dt>Who</dt><dd>Believers from every church and denomination, and their families</dd><dt>Where</dt><dd>Venue address to be announced</dd></dl><p><button type="button" class="evb" id="toDates">See the dates and book</button></p><h3>Why the hall feels like home</h3><p>We meet in a hall set up with the warmth of a living room, on purpose. When you meet God in a room that looks like your own, you go home knowing your living room can also be a place of prayer, worship and divine encounter.</p><p class="note">Add the venue address and contact details before sharing this page.</p>`}
 ];
 function socialHTML(){const yt='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>',ig='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor"/></svg>';
@@ -510,11 +528,23 @@ const WOOD=(()=>{let q=11;const r=()=>(q=q*16807%2147483647)/2147483647,cols=['#
  for(let row=0;row<12;row++){let x=-r()*160;while(x<400){const w=120+r()*140;o+=`<rect x='${x.toFixed(1)}' y='${row*24}' width='${w.toFixed(1)}' height='24' fill='${cols[Math.floor(r()*6)]}'/><rect x='${(x+w-1).toFixed(1)}' y='${row*24}' width='1.4' height='24' fill='#2a2018' opacity='.7'/>`;x+=w}
   o+=`<rect y='${row*24}' width='400' height='1.4' fill='#2a2018' opacity='.65'/><rect y='${row*24+1.4}' width='400' height='1' fill='#fff' opacity='.05'/>`}
  return svgU(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='288'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0 0 0 -.25'/></filter>${o}<rect width='400' height='288' filter='url(#g)' opacity='.55'/></svg>`)})();
-const RUG=(()=>{let o=`<rect width='800' height='520' rx='14' fill='#d9cbb0'/><rect x='14' y='14' width='772' height='492' rx='8' fill='none' stroke='#8d8f8e' stroke-width='5'/><rect x='34' y='34' width='732' height='452' rx='4' fill='#e8dcc4'/><rect x='34' y='34' width='732' height='452' fill='none' stroke='#a89678' stroke-width='3'/>`;
- for(let x=60;x<760;x+=46){o+=`<path d='M${x} 22l10 6-10 6-10-6z' fill='#8d8f8e'/><path d='M${x} 486l10 6-10 6-10-6z' fill='#8d8f8e'/>`}
- for(let y=60;y<470;y+=46){o+=`<path d='M22 ${y}l6 10-6 10-6-10z' fill='#8d8f8e'/><path d='M778 ${y}l6 10-6 10-6-10z' fill='#8d8f8e'/>`}
- for(let a=0;a<8;a++)for(let b=0;b<5;b++){const cx=100+a*86,cy=90+b*86;o+=`<path d='M${cx} ${cy-34}L${cx+34} ${cy}L${cx} ${cy+34}L${cx-34} ${cy}Z' fill='none' stroke='#9aa3a6' stroke-width='3'/><path d='M${cx} ${cy-18}L${cx+18} ${cy}L${cx} ${cy+18}L${cx-18} ${cy}Z' fill='#c9b793'/><circle cx='${cx}' cy='${cy}' r='5' fill='#8d8f8e'/>`}
- return svgU(`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='520'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .8 0 0 0 -.22'/></filter>${o}<rect width='800' height='520' rx='14' filter='url(#r)' opacity='.7'/></svg>`)})();
+const LOGO=(x,y,k,c)=>`<g transform='translate(${x-30*k} ${y-35*k}) scale(${k})' fill='none' stroke='${c}' stroke-width='2.6' stroke-linecap='round'>${[0,1,2,3,4,5].map(i=>`<path d='M${4+i*4} ${50+i*3}V${20+i*3}a14 14 0 0 1 28 0v30'/>`).join('')}<path d='M14 56h30M18 60h30M22 64h32'/></g>`;
+const WORD=(x,y,f,c)=>`<text x='${x}' y='${y}' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='${f}' letter-spacing='${f*.08}' fill='${c}'>REHOBOTH</text><text x='${x}' y='${y+f*1.05}' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='${f*.52}' letter-spacing='${f*.2}' fill='#8e9a22'>EXPERIENCE</text>`;
+const rugBase=(W,Hh)=>`<rect width='${W}' height='${Hh}' rx='14' fill='#d9cbb0'/><rect x='14' y='14' width='${W-28}' height='${Hh-28}' rx='8' fill='none' stroke='#8d8f8e' stroke-width='5'/><rect x='34' y='34' width='${W-68}' height='${Hh-68}' rx='4' fill='#e8dcc4'/><rect x='34' y='34' width='${W-68}' height='${Hh-68}' fill='none' stroke='#a89678' stroke-width='3'/>`;
+const rugEdge=(W,Hh)=>{let o='';for(let x=60;x<W-40;x+=46)o+=`<path d='M${x} 22l10 6-10 6-10-6z' fill='#8d8f8e'/><path d='M${x} ${Hh-34}l10 6-10 6-10-6z' fill='#8d8f8e'/>`;for(let y=60;y<Hh-50;y+=46)o+=`<path d='M22 ${y}l6 10-6 10-6-10z' fill='#8d8f8e'/><path d='M${W-22} ${y}l6 10-6 10-6-10z' fill='#8d8f8e'/>`;return o};
+const rugDia=(cx,cy)=>`<path d='M${cx} ${cy-34}L${cx+34} ${cy}L${cx} ${cy+34}L${cx-34} ${cy}Z' fill='none' stroke='#9aa3a6' stroke-width='3'/><path d='M${cx} ${cy-18}L${cx+18} ${cy}L${cx} ${cy+18}L${cx-18} ${cy}Z' fill='#c9b793'/><circle cx='${cx}' cy='${cy}' r='5' fill='#8d8f8e'/>`;
+const rugWrap=(W,Hh,o,sd)=>svgU(`<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${Hh}'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='${sd}'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .8 0 0 0 -.22'/></filter>${o}<rect width='${W}' height='${Hh}' rx='14' filter='url(#r)' opacity='.55'/></svg>`);
+/* carpets: the arch logo woven in as a repeating, half-drop pattern */
+const logoField=(id,x0,y0,x1,y1,sx,sy,k,cols,rot)=>{let g='';let r=0;
+ for(let y=y0+sy/2;y<y1;y+=sy,r++){let c=0;for(let x=x0+sx/2+(r%2?sx/2:0);x<x1+sx/2;x+=sx,c++){g+=LOGO(x,y,k,cols[(r+c)%cols.length]);if(c>=0)g+=`<path d='M${x+sx/2} ${y-sy/2+6}l5 7-5 7-5-7z' fill='${cols[0]}' opacity='.5'/>`}}
+ return `<clipPath id='${id}'><rect x='${x0}' y='${y0}' width='${x1-x0}' height='${y1-y0}' rx='4'/></clipPath><g clip-path='url(#${id})' ${rot?`transform='rotate(180 ${(x0+x1)/2} ${(y0+y1)/2})'`:''}>${g}</g>`};
+const RUG=(()=>{let o=rugBase(800,520)+rugEdge(800,520);
+ o+=`<rect x='52' y='52' width='696' height='416' rx='3' fill='#efe3cb'/>`+logoField('c1',52,52,748,468,88,98,1.15,['#8a9650','#b6a77c','#445200','#b6a77c'],true)+`<rect x='52' y='52' width='696' height='416' rx='3' fill='none' stroke='#a89678' stroke-width='2.5'/>`;
+ return rugWrap(800,520,o,2)})();
+const RUG3=(()=>{let o=`<rect width='810' height='240' rx='20' fill='#43382f'/><rect x='14' y='14' width='782' height='212' rx='12' fill='none' stroke='#CDD85F' stroke-width='3' opacity='.7'/>`+logoField('c3',30,30,780,210,80,92,1.05,['#CDD85F','#8c8a52','#FDF6E4','#8c8a52'],true);return rugWrap(810,240,o,9)})();
+const RUG2=(()=>{let o=rugBase(800,381)+rugEdge(800,381);
+ o+=`<rect x='52' y='52' width='696' height='277' rx='3' fill='#efe3cb'/>`+logoField('c2',52,52,748,329,86,92,1.05,['#8a9650','#b6a77c','#445200','#b6a77c'],false)+`<rect x='52' y='52' width='696' height='277' rx='3' fill='none' stroke='#a89678' stroke-width='2.5'/>`;
+ return rugWrap(800,381,o,5)})();
 const KNIT=svgU(`<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><rect width='40' height='40' fill='#ecdcc3'/><path d='M0 10l10 8 10-8 10 8 10-8M0 30l10 8 10-8 10 8 10-8' fill='none' stroke='#cdb995' stroke-width='3'/><path d='M0 0l10 8 10-8 10 8 10-8' fill='none' stroke='#f7ecd8' stroke-width='2'/></svg>`);
 const WEAVE=svgU(`<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><rect width='24' height='24' fill='#b58f5c'/><path d='M0 6h24M0 18h24' stroke='#8f6d40' stroke-width='3'/><path d='M6 0v24M18 0v24' stroke='#cba673' stroke-width='3' opacity='.85'/></svg>`);
 const fab=(c,k)=>`${NOISE} 0 0/90px,linear-gradient(${shade(c,1.07*(k||1))},${shade(c,.9*(k||1))})`;
@@ -535,7 +565,7 @@ function on(g,u,t,w,h,bg,ex){return el(g,'d',w,h,'translateZ(1px)',bg,Object.ass
 /* ---- room shell ---- */
 rect(0,0,2000,1200,`${WOOD} 0 0/400px 288px`,0);
 rect(0,0,2000,1200,'radial-gradient(ellipse at 50% 55%,rgba(255,190,110,.16),rgba(0,0,0,.34) 100%)',1);
-const ce=el(W,'f',2000,1200,`translate3d(0px,${-H}px,1200px) rotateX(-90deg)`,`repeating-linear-gradient(0deg,rgba(60,44,32,.5) 0 2px,transparent 2px 100px),repeating-linear-gradient(90deg,rgba(60,44,32,.5) 0 2px,transparent 2px 100px),${NOISE} 0 0/120px,#8c7561`);
+const ce=el(W,'f',2000,1200,`translate3d(0px,${-H}px,1200px) rotateX(-90deg)`,`repeating-linear-gradient(0deg,rgba(60,44,32,.3) 0 4px,transparent 4px 100px),repeating-linear-gradient(90deg,rgba(60,44,32,.3) 0 4px,transparent 4px 100px),${NOISE} 0 0/120px,#8c7561`);
 for(let x=105;x<2000;x+=SMALL?600:300)for(let z=130;z<1200;z+=SMALL?400:330)el(ce,'d',120,60,null,'radial-gradient(#fffaf0 40%,#ffe2b4)',{left:x+'px',top:z+'px',borderRadius:'3px',boxShadow:SMALL?'0 0 18px 8px rgba(255,214,160,.4)':'0 0 40px 22px rgba(255,214,160,.42)',border:'3px solid #d7c7ad'});
 const WALLC='linear-gradient(#5c5048,#8a7868 40%,#7d6b5b)';
 const back=wall(`translate3d(2000px,${-H}px,1200px) rotateY(180deg)`,2000,WALLC);
@@ -576,8 +606,8 @@ on(right,396,12,52,18,'#1f7a3a',{borderRadius:'3px',boxShadow:'0 0 14px rgba(40,
 /* ---- floor dressing ---- */
 rect(330,600,960,640,`${RUG} 0 0/100% 100%`,2,{borderRadius:'14px',boxShadow:'0 0 28px rgba(0,0,0,.5)'});
 rect(60,40,1000,300,'radial-gradient(ellipse at 50% 60%,rgba(255,170,80,.18),rgba(255,170,80,0) 70%)',3);
-rect(540,1000,540,160,`${NOISE} 0 0/90px,#43382f`,3,{borderRadius:'14px',boxShadow:'0 6px 16px rgba(0,0,0,.45)'});
-rect(716,36,420,200,`${RUG} 0 0/100% 100%`,3,{borderRadius:'10px',boxShadow:'0 0 18px rgba(0,0,0,.5)'});
+rect(540,1000,540,160,`${RUG3} 0 0/100% 100%`,3,{borderRadius:'14px',boxShadow:'0 6px 16px rgba(0,0,0,.45)'});
+rect(716,36,420,200,`${RUG2} 0 0/100% 100%`,3,{borderRadius:'10px',boxShadow:'0 0 18px rgba(0,0,0,.5)'});
 /* ---- lamps ---- */
 function lamp(x,z){glow(x,z,240,.34);shad(x,z,46,46,.55);cyl(W,x,0,z,17,3,'#1c1b1e',{n:10});cyl(W,x,3,z,2.6,134,'#2a2a2d',{n:5});
  cyl(W,x,134,z,25,44,'#f6dba8',{tex:(k)=>`linear-gradient(90deg,${shade('#ffe9bf',k*.9)},${shade('#fff3d6',k)} 50%,${shade('#f2cd8c',k*.85)}),#fff`,ex:{boxShadow:'inset 0 0 14px rgba(255,170,60,.55)'},top:'radial-gradient(#fff6e0,#f7d89a)'});
@@ -652,8 +682,8 @@ ctable(1560,700);ctable(1780,980);
 shad(1835,600,90,100,.5);
 box(W,1780,0,540,110,100,120,{c:'#445200',top:`${NOISE} 0 0/80px,linear-gradient(#fdf6e4,#eadfc2)`,front:'#3a4600',side:'linear-gradient(#cdd85f 0 14%,#445200 14%)',back:'#3a4600'},{boxShadow:'inset 0 0 10px rgba(0,0,0,.25)'});
 box(W,1800,100,560,26,3,34,'#fffdf4');box(W,1802,103,562,26,3,34,'#f3ead2');cyl(W,1850,100,630,4,8,'#2a2b30',{n:6});
-[555,645].forEach(z=>cyl(W,1858,0,z,2.2,230,'#2a2b30',{n:5}));
-const sign=el(W,'v',210,84,'translate3d(1856px,-252px,495px) rotateY(-90deg)','#FDF6E4',{display:'flex',alignItems:'center',gap:'10px',padding:'0 14px',borderBottom:'7px solid #cdd85f',boxSizing:'border-box'});
+[555,645].forEach(z=>cyl(W,1866,0,z,2.2,230,'#2a2b30',{n:5}));
+const sign=el(W,'v',210,84,'translate3d(1852px,-252px,495px) rotateY(-90deg)','#FDF6E4',{display:'flex',alignItems:'center',gap:'10px',padding:'0 14px',borderBottom:'7px solid #cdd85f',boxSizing:'border-box'});
 sign.innerHTML=`<svg viewBox="0 0 60 70" width="44" height="52" fill="none" stroke="#445200" stroke-width="2.6" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<path d="M${4+i*4} ${50+i*3}V${20+i*3}a14 14 0 0 1 28 0v30"/>`).join('')}<path d="M14 56h30M18 60h30M22 64h32"/></svg><div style="font:800 15px/.92 Archivo,sans-serif;font-stretch:125%;color:#445200;letter-spacing:-.01em"><span style="display:block;color:#9AA627">THE</span>REHOBOTH<br>EXPERIENCE</div>`;
 
 /* ---------- venue camera, markers, card ---------- */
@@ -784,6 +814,9 @@ $('#enter').onclick=enter;
  var motesOn=true;window.startMotes=()=>{if(!motesOn){motesOn=true;requestAnimationFrame(dr)}};requestAnimationFrame(dr)}
 $('#backBtn').onclick=leave;$('#home').onclick=leave;
 }
+
+/* water-splash on every click or tap */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){addEventListener('pointerdown',e=>{const d=document.createElement('div');d.className='splash';d.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;d.innerHTML='<i></i><i></i>'+Array.from({length:7},(_,n)=>{const a=-Math.PI/2+(n-3)*.5+(Math.random()-.5)*.25,r=28+Math.random()*22;return `<b style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r+8).toFixed(0)}px"></b>`}).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),800)},{passive:true,capture:true})}
 </script>
 </body>
 </html>
