@@ -29,7 +29,8 @@ button{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* steady layers: stops the nav and the 3D scene re-compositing against each other (flicker) */
-.top,.dock,.cta,#card{transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.top{z-index:40;isolation:isolate}
+.dock button{text-shadow:0 1px 10px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.5);color:rgba(253,246,228,.92)}
 #world{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 #vp{isolation:isolate;transform:translateZ(0)}
 .f,.v,.d{-webkit-backface-visibility:hidden}
