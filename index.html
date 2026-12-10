@@ -322,7 +322,13 @@ let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 function ring(p,r,yTop,h,N,paint,k,joint){const w=2*r*Math.tan(Math.PI/N)+.8;for(let i=0;i<N;i++){const a=i*360/N;const f=el(p,'f',w,h,`rotateY(${a}deg) translate3d(${-w/2}px,${yTop}px,${r}px)`,paint(i),joint?{borderLeft:'1px solid rgba(80,60,30,.22)'}:null);lit.push({o:el(f,'d',w,h,null,'#20160a',{left:'0',top:'0',opacity:'0'}),a,k:k||1})}}
 function inner(p,r,yTop,h,N,bg){const w=2*r*Math.tan(Math.PI/N)+.8;for(let i=0;i<N;i++)el(p,'f',w,h,`rotateY(${i*360/N}deg) translate3d(${w/2}px,${yTop}px,${r}px) rotateY(180deg)`,bg)}
 const stone=()=>{const t=rnd(),l=66+t*12;return `repeating-linear-gradient(180deg,hsl(37 ${26+t*16}% ${l}%) 0 20px,hsl(34 24% ${l-22}%) 20px 22px)`};
-const svgU=t=>`url("data:image/svg+xml,${encodeURIComponent(t)}")`;
+let TXN=0;
+/* SVG textures with a fixed size are drawn once into a bitmap and shared through a CSS variable,
+   so hundreds of faces reuse one decoded image instead of each re-rendering the SVG (this crashed phones). */
+const svgU=t=>{const u=`url("data:image/svg+xml,${encodeURIComponent(t)}")`,m=/<svg[^>]*\swidth='(\d+)'[^>]*\sheight='(\d+)'/.exec(t);if(!m)return u;
+ const nm='--tx'+(TXN++),w=+m[1],h=+m[2],r=SMALL?1:Math.min(2,devicePixelRatio||1),root=document.documentElement.style;
+ try{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=Math.round(w*r);c.height=Math.round(h*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(bl=>{if(bl)root.setProperty(nm,`url("${URL.createObjectURL(bl)}")`);else root.setProperty(nm,u)})}catch(e){root.setProperty(nm,u)}};im.onerror=()=>root.setProperty(nm,u);im.src=`data:image/svg+xml,${encodeURIComponent(t)}`}catch(e){root.setProperty(nm,u)}
+ return `var(${nm})`};
 function stoneTex(Wd,Ht,rows,sd,pal,moss,dark){let q=sd;const r=()=>(q=q*16807%2147483647)/2147483647,rh=Ht/rows;let o='';
  for(let ro=0;ro<rows;ro++){const y=ro*rh,cuts=[];let x=ro%2?-rh*.7*r():0;while(x<Wd-rh){x+=rh*(1.5+r()*1.8);cuts.push(Math.min(x,Wd))}cuts[cuts.length-1]=Wd;let x0=0;
   for(const x1 of cuts){const c=pal[Math.floor(r()*pal.length)],w=x1-x0-2.4;o+=`<rect x='${(x0+1.2).toFixed(1)}' y='${(y+1.2).toFixed(1)}' width='${w.toFixed(1)}' height='${(rh-2.4).toFixed(1)}' rx='${(rh*.14).toFixed(1)}' fill='${c}'/><rect x='${(x0+1.2).toFixed(1)}' y='${(y+1.2).toFixed(1)}' width='${w.toFixed(1)}' height='${(rh*.22).toFixed(1)}' rx='${(rh*.12).toFixed(1)}' fill='#fff' opacity='.16'/><rect x='${(x0+1.2).toFixed(1)}' y='${(y+rh*.78).toFixed(1)}' width='${w.toFixed(1)}' height='${(rh*.2).toFixed(1)}' fill='#000' opacity='.14'/>`;
