@@ -382,13 +382,13 @@ hdisk(LW,198,-18,'radial-gradient(circle,#DCC6A0 0 80%,#CDB386 80% 81%,#E1CDA8 8
 hdisk(LW,160,-166,'radial-gradient(circle,transparent 0 85%,#F1E3C3 85% 88%,#E3CFA6 88%)');
 {const N=36,r=136,pw=2*r*Math.tan(Math.PI/N),T=stoneTex(Math.round(N*pw),72,3,13,['#6b5d43','#5e5139','#76674b'],true,true);inner(LW,r,-166,72,N,i=>`linear-gradient(rgba(10,8,2,.05),rgba(8,10,2,.8) 78%),${sf(T,i,pw,N,72)}`)}
 /* ---- the water: always turning, always rippling ---- */
-const water=hdisk(LW,137,-132,'radial-gradient(circle,#F5F9C2 0%,#DCE476 30%,#A9B62E 70%,#5E6A08 100%)',{overflow:'hidden'});
+const water=hdisk(LW,137,-132,'radial-gradient(circle at 28% 32%,rgba(140,200,240,.95),transparent 46%),radial-gradient(circle at 72% 62%,rgba(52,120,196,.9),transparent 52%),radial-gradient(circle at 42% 78%,rgba(120,205,225,.85),transparent 44%),radial-gradient(circle at 64% 24%,rgba(190,225,248,.9),transparent 40%),radial-gradient(circle,#D4EBFA 0%,#93C4E8 40%,#4D88C0 74%,#23558C 100%)',{overflow:'hidden'});
 const SW='radial-gradient(circle,transparent 0 24%,#000 52% 92%,transparent)';
 el(water,'d',274,274,null,'conic-gradient(rgba(255,255,236,0) 0deg,rgba(255,255,236,.55) 34deg,rgba(255,255,236,0) 80deg,rgba(255,255,236,.3) 150deg,rgba(255,255,236,0) 200deg,rgba(255,255,236,.5) 270deg,rgba(255,255,236,0) 330deg)',{borderRadius:'50%',animation:'wspin 14s linear infinite',WebkitMaskImage:SW,maskImage:SW});
-el(water,'d',274,274,null,'conic-gradient(rgba(60,80,0,0) 0deg,rgba(60,80,0,.38) 50deg,rgba(60,80,0,0) 110deg,rgba(60,80,0,.28) 200deg,rgba(60,80,0,0) 250deg,rgba(60,80,0,.34) 310deg,rgba(60,80,0,0) 360deg)',{borderRadius:'50%',animation:'wspin 22s linear infinite reverse',WebkitMaskImage:SW,maskImage:SW});
+el(water,'d',274,274,null,'conic-gradient(rgba(20,70,150,0) 0deg,rgba(20,70,150,.42) 50deg,rgba(20,70,150,0) 110deg,rgba(30,90,170,.3) 200deg,rgba(20,70,150,0) 250deg,rgba(20,70,150,.36) 310deg,rgba(20,70,150,0) 360deg)',{borderRadius:'50%',animation:'wspin 22s linear infinite reverse',WebkitMaskImage:SW,maskImage:SW});
 el(water,'d',274,274,null,'repeating-radial-gradient(circle,rgba(255,255,255,.0) 0 13px,rgba(255,255,255,.22) 14px 16px,rgba(255,255,255,0) 17px 30px)',{borderRadius:'50%',animation:'wpulse 4.6s linear infinite',WebkitMaskImage:SW,maskImage:SW});
 el(water,'rip',274,274);el(water,'rip b',274,274);
-el(water,'wj',274,274,null,null,{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'6px',font:'800 46px/1 Archivo,system-ui,sans-serif',fontStretch:'125%',letterSpacing:'3px',color:'transparent',webkitTextStroke:'1.6px rgba(253,246,228,.95)',textShadow:'0 0 14px rgba(255,255,200,.9)',pointerEvents:'none'}).innerHTML='<span>JESUS</span><span style="font-size:27px;letter-spacing:5px">IS LORD</span>';
+el(water,'wj',274,274,null,null,{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'6px',font:'800 46px/1 Archivo,system-ui,sans-serif',fontStretch:'125%',letterSpacing:'3px',color:'transparent',webkitTextStroke:'1.6px rgba(253,246,228,.95)',textShadow:'0 0 14px rgba(200,230,255,.95)',pointerEvents:'none'}).innerHTML='<span>JESUS</span><span style="font-size:27px;letter-spacing:5px">IS LORD</span>';
 /* ---- spout, falling stream, basin and the runnel flowing away ---- */
 {const sp=grp(LW,'rotateY(64deg)');
  const rim='linear-gradient(90deg,#5b4a30,#8a7653 50%,#4d3f29)';
@@ -398,10 +398,10 @@ el(water,'wj',274,274,null,null,{display:'flex',flexDirection:'column',alignItem
   el(s,'d',14,220,null,'repeating-linear-gradient(180deg,rgba(255,255,255,.95) 0 5px,rgba(150,185,225,.25) 5px 15px)',{top:'-110px',animation:'wfall .55s linear infinite'})});
  for(let k=0;k<7;k++){const dg=grp(sp,`translate3d(${-14+k*4.2}px,-6px,${200+(k%3)*5}px)`);el(dg,'v',5,5,null,'radial-gradient(circle,#fff,rgba(200,225,255,.6))',{borderRadius:'50%',opacity:0,animation:`wdrop ${.8+k*.07}s ease-in ${k*.13}s infinite`})}
  const BN=14,BR=36,bn=wcyl(sp,0,0,204,BR,18,BN,(k,i)=>`linear-gradient(${shade('#cdb88e',k)},${shade('#a8946b',k)})`);
- hdisk(bn,BR-5,3,'radial-gradient(circle,#F5F9C2,#C3CE55 70%,#7a8a12)',{overflow:'hidden'}).appendChild(Object.assign(document.createElement('div'),{className:'rip',style:'animation-duration:2s'}));
+ hdisk(bn,BR-5,3,'radial-gradient(circle at 35% 35%,#D4EBFA,#7DB4E0 65%,#2F6AA6)',{overflow:'hidden'}).appendChild(Object.assign(document.createElement('div'),{className:'rip',style:'animation-duration:2s'}));
  el(sp,'f',24,170,'translate3d(-12px,-3px,236px) rotateX(90deg)','linear-gradient(90deg,#6d5e44 0 12%,transparent 12% 88%,#6d5e44 88%)');
- const ru=el(sp,'f',18,166,'translate3d(-9px,-3.5px,238px) rotateX(90deg)','linear-gradient(#cfdc6a,#aebd38)',{overflow:'hidden',WebkitMaskImage:'linear-gradient(transparent,#000 14%,#000 70%,transparent)',maskImage:'linear-gradient(transparent,#000 14%,#000 70%,transparent)'});
- el(ru,'d',18,400,null,'repeating-linear-gradient(180deg,rgba(255,255,240,.85) 0 8px,rgba(120,150,20,.0) 8px 24px)',{top:'-230px',animation:'wrun 1.1s linear infinite'})}
+ const ru=el(sp,'f',18,166,'translate3d(-9px,-3.5px,238px) rotateX(90deg)','linear-gradient(#a9d3f2,#5b9bd2)',{overflow:'hidden',WebkitMaskImage:'linear-gradient(transparent,#000 14%,#000 70%,transparent)',maskImage:'linear-gradient(transparent,#000 14%,#000 70%,transparent)'});
+ el(ru,'d',18,400,null,'repeating-linear-gradient(180deg,rgba(255,255,240,.85) 0 8px,rgba(40,100,180,.0) 8px 24px)',{top:'-230px',animation:'wrun 1.1s linear infinite'})}
 /* ---- roof with real timber, a rope and a bucket ---- */
 const roof=grp(LW);
 const TIM={c:'#6B4C24',front:`${WOODG} 0 0/40px 200px`,back:`${WOODG} 0 0/40px 200px`,side:`linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),${WOODG} 0 0/40px 200px`,top:'#7a5628'};
