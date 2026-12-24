@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Rehoboth Experience · Where His Word Becomes Our Wellspring</title>
+<meta name="description" content="An intimate, interdenominational gathering of the Word, worship and prayer, meeting quarterly from 2027. First gathering: Restore, Saturday 30 January 2027, doors open 5:30pm.">
+<meta name="theme-color" content="#161C02">
+<meta property="og:title" content="The Rehoboth Experience">
+<meta property="og:description" content="Where His Word becomes our wellspring. An evening of Word, worship and prayer. Restore: Saturday 30 January 2027.">
+<meta property="og:image" content="restore-800.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDF6E4;--lime:#CDD85F;--olive:#445200;--deep:#2F3A00;--night:#161C02;--ink:#1F2400;
+  --muted-d:rgba(253,246,228,.72);--muted-l:#545B2E;
+  --sans:Figtree,"Helvetica Neue",Arial,sans-serif;--disp:Archivo,"Arial Black",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);--max:1180px;--pad:clamp(20px,5vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--cream);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05}
+.disp{font-family:var(--disp);font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+section{position:relative;scroll-margin-top:72px}
+.light{background:var(--cream);color:var(--ink)}
+.olive{background:var(--olive)}
+.deep{background:var(--deep)}
+.sec{padding:clamp(72px,11vw,136px) 0}
+.kicker{font-family:var(--disp);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.12em;color:var(--lime);margin:0 0 18px}
+.light .kicker{color:var(--olive)}
+.h2{font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:clamp(34px,5.4vw,64px);letter-spacing:-.01em;text-wrap:balance}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.55;max-width:60ch;color:var(--muted-d);text-wrap:pretty}
+.light .lead{color:var(--muted-l)}
+p{text-wrap:pretty}
+
+/* buttons */
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--lime);background:var(--lime);color:var(--deep);font:700 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(205,216,95,.7)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(253,246,228,.4)}
+.btn.ghost:hover{border-color:var(--lime);color:var(--lime);box-shadow:none}
+.light .btn.ghost{color:var(--deep);border-color:rgba(47,58,0,.35)}
+.light .btn.ghost:hover{border-color:var(--deep);color:var(--deep)}
+.btn.dark{background:var(--deep);border-color:var(--deep);color:var(--lime)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.btn svg{width:18px;height:18px;flex:none}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.light :focus-visible{outline-color:var(--olive)}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,transform .35s var(--ease)}
+.top .bar{display:flex;align-items:center;gap:18px;height:72px;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.top.solid{background:rgba(22,28,2,.88);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 rgba(253,246,228,.08)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:30px;height:35px}
+.brand span{font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:11.5px;line-height:1.05;letter-spacing:.06em;color:var(--cream)}
+.brand b{color:var(--lime);font-weight:800}
+.nav{display:flex;gap:4px}
+.nav a{position:relative;padding:10px 12px;font-weight:600;font-size:15px;text-decoration:none;color:var(--muted-d);border-radius:8px;transition:color .2s}
+.nav a:hover,.nav a.on{color:var(--cream)}
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav a.on::after{transform:scaleX(1)}
+.view3d{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted-d);text-decoration:none;padding:8px 12px;border:1px solid rgba(253,246,228,.2);border-radius:999px;transition:border-color .2s,color .2s}
+.view3d:hover{color:var(--lime);border-color:var(--lime)}
+.view3d svg{width:16px;height:16px}
+.menuBtn{display:none;width:44px;height:44px;border:0;background:none;color:var(--cream);cursor:pointer;border-radius:10px}
+.menuBtn span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;transition:transform .3s var(--ease),opacity .2s}
+body.menu .menuBtn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.menu .menuBtn span:nth-child(2){opacity:0}
+body.menu .menuBtn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.sheet{position:fixed;inset:72px 0 0;z-index:49;background:var(--night);padding:24px var(--pad) 40px;display:flex;flex-direction:column;gap:6px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .3s,transform .35s var(--ease),visibility .3s}
+body.menu .sheet{opacity:1;transform:none;visibility:visible}
+.sheet a{font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:30px;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(253,246,228,.08)}
+.sheet .btn{margin-top:20px;font-size:17px}
+.sheet .view3d{align-self:flex-start;margin-top:12px}
+@media (max-width:900px){.nav,.top .bar>.view3d,.top .bar>.btn{display:none}.menuBtn{display:block}}
+
+/* hero */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 55%,#3A4710 0%,#1B2203 50%,#0B0E01 100%);padding:110px 0 90px}
+.ripples{position:absolute;left:50%;top:56%;width:min(130vw,1100px);aspect-ratio:3/1;transform:translate(-50%,-50%);pointer-events:none}
+.ripples i{position:absolute;inset:0;border:1.5px solid rgba(205,216,95,.35);border-radius:50%;opacity:0;animation:ripple 9s linear infinite}
+.ripples i:nth-child(2){animation-delay:3s}.ripples i:nth-child(3){animation-delay:6s}
+@keyframes ripple{0%{transform:scale(.15);opacity:0}12%{opacity:.9}100%{transform:scale(1);opacity:0}}
+.motes{position:absolute;inset:0;pointer-events:none}
+.motes i{position:absolute;bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:var(--lime);opacity:0;filter:blur(.4px);animation:rise var(--t) linear var(--d) infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.55}85%{opacity:.4}100%{transform:translateY(-105vh);opacity:0}}
+.heroIn{position:relative;z-index:2;padding:0 var(--pad);max-width:1000px}
+.mark{width:clamp(70px,9vw,104px);margin:0 auto 34px;overflow:visible}
+.mark path{stroke-dasharray:140;stroke-dashoffset:140;animation:draw 1.4s var(--ease) forwards}
+.mark path:nth-child(2){animation-delay:.12s}.mark path:nth-child(3){animation-delay:.24s}.mark path:nth-child(4){animation-delay:.36s}.mark path:nth-child(5){animation-delay:.48s}.mark path:nth-child(6){animation-delay:.6s}.mark path:nth-child(7){animation-delay:.8s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero h1{font-family:var(--disp);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(34px,7.2vw,92px);line-height:.98;letter-spacing:-.005em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:up .9s var(--ease) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.15s}
+.hero h1 em{font-style:normal;color:var(--lime)}
+@keyframes up{to{transform:none}}
+.hero .sub{margin:26px auto 0;max-width:52ch;font-size:clamp(17px,1.9vw,20px);color:var(--muted-d);opacity:0;animation:fade .9s var(--ease) .6s forwards}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px;opacity:0;animation:fade .9s var(--ease) .8s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-d);text-decoration:none}
+.cue i{width:1.5px;height:38px;background:linear-gradient(var(--lime),transparent);animation:cue 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* next gathering */
+.next{background:var(--night)}
+.nextGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,6vw,88px);align-items:center}
+.poster{perspective:1200px}
+.poster .card{border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.8),0 0 0 1px rgba(205,216,95,.18);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);will-change:transform}
+.poster img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.edition{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--lime);border:1px solid rgba(205,216,95,.4);border-radius:999px;padding:6px 14px 6px 8px;margin-bottom:22px}
+.edition i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(205,216,95,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(205,216,95,0)}100%{box-shadow:0 0 0 0 rgba(205,216,95,0)}}
+.next h2{font-family:var(--disp);font-stretch:112%;font-weight:900;font-size:clamp(56px,9vw,112px);line-height:.9;color:var(--lime);letter-spacing:-.02em}
+.next .tagl{font-family:var(--disp);font-stretch:112%;font-weight:800;text-transform:uppercase;font-size:clamp(18px,2.2vw,24px);margin:14px 0 22px;line-height:1.2}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 28px;padding:0;list-style:none;color:var(--muted-d);font-weight:600}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{width:18px;height:18px;color:var(--lime)}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 30px;max-width:460px}
+.count div{background:rgba(253,246,228,.05);border:1px solid rgba(253,246,228,.1);border-radius:14px;padding:14px 8px 10px;text-align:center}
+.count b{display:block;font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:clamp(26px,3.4vw,38px);line-height:1;font-variant-numeric:tabular-nums}
+.count small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d)}
+.count b.tick{animation:tick .45s var(--ease)}
+@keyframes tick{from{opacity:.25;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.small{font-size:14px;color:var(--muted-d);margin-top:16px}
+@media (max-width:860px){.nextGrid{grid-template-columns:minmax(0,1fr)}.poster{max-width:440px;margin:0 auto}}
+
+/* vision */
+.vGrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:start}
+.vGrid .lead{margin-top:24px}
+.aims{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:14px}
+.aims li{display:flex;gap:16px;align-items:flex-start;font-weight:600;font-size:18px}
+.aims svg{width:26px;height:26px;flex:none;color:var(--olive);margin-top:1px}
+.acro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.acro li{list-style:none;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E8E0C8;border-radius:14px;padding:14px 16px;transition:transform .3s var(--ease),border-color .3s,background .3s}
+.acro li:hover{transform:translateY(-3px);border-color:var(--olive);background:#FFFDF6}
+.acro b{font-family:var(--disp);font-stretch:125%;font-weight:900;font-size:30px;line-height:1;color:var(--olive);width:30px;text-align:center}
+.acro span{font-weight:600;font-size:15px;line-height:1.3}
+.acro ul{padding:0;margin:0}
+.acroWrap h3{font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:20px;margin:0 0 16px}
+@media (max-width:860px){.vGrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.acro{grid-template-columns:minmax(0,1fr)}}
+
+/* three pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px}
+.pill{background:rgba(253,246,228,.06);border:1px solid rgba(253,246,228,.12);border-radius:22px;padding:34px 28px 30px;transition:transform .4s var(--ease),background .4s,border-color .4s}
+.pill:hover{transform:translateY(-6px);background:rgba(253,246,228,.1);border-color:rgba(205,216,95,.5)}
+.pill svg{width:54px;height:54px;color:var(--lime);margin-bottom:26px}
+.pill h3{font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:28px;margin-bottom:12px}
+.pill p{margin:0;color:var(--muted-d)}
+@media (max-width:860px){.pillars{grid-template-columns:minmax(0,1fr)}}
+
+/* dates */
+.dates{list-style:none;padding:0;margin:48px 0 0;display:grid;gap:14px}
+.date{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;align-items:center;background:#fff;border:1px solid #E8E0C8;border-radius:20px;padding:20px 24px;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.date:hover{transform:translateY(-3px);box-shadow:0 18px 40px -26px rgba(47,58,0,.45);border-color:#D4CBAE}
+.date .d{font-family:var(--disp);font-stretch:112%;font-weight:900;line-height:.9;color:var(--deep)}
+.date .d b{display:block;font-size:52px}
+.date .d small{font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.date h3{font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:22px;margin-bottom:4px}
+.date p{margin:0;color:var(--muted-l);font-size:15px}
+.tagE{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-left:8px;vertical-align:3px}
+.tagE.nx{background:var(--deep);color:var(--lime)}
+.tagE.tb{background:#EFE8D2;color:var(--muted-l)}
+.date .row{justify-content:flex-end}
+.date.isnext{border:2px solid var(--deep)}
+@media (max-width:760px){.date{grid-template-columns:72px minmax(0,1fr);gap:16px 18px;padding:18px}.date .d b{font-size:40px}.date .row{grid-column:1/-1;justify-content:flex-start;width:100%}.date .row .btn{flex:1 1 40%;white-space:nowrap;font-size:14px;padding:0 10px}.date .row .book{flex-basis:100%}}
+
+/* verses */
+.verses{background:var(--deep);text-align:center;overflow:hidden}
+.vwrap{position:relative;max-width:900px;margin:0 auto;min-height:280px;display:grid;place-items:center}
+.verse{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease);pointer-events:none}
+.verse.on{opacity:1;transform:none;pointer-events:auto}
+.verse q{display:block;font-family:var(--disp);font-stretch:100%;font-weight:700;font-size:clamp(22px,3.3vw,38px);line-height:1.25;quotes:"\201C" "\201D"}
+.verse cite{display:block;margin-top:22px;font-style:normal;font-weight:700;color:var(--lime);letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:34px}
+.dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button i{width:28px;height:3px;border-radius:3px;background:rgba(253,246,228,.25);transition:background .3s,width .3s}
+.dots button[aria-current=true] i{background:var(--lime);width:44px}
+
+/* fellowship */
+.fGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.arches{width:100%;max-width:300px;color:var(--olive);justify-self:center}
+.arches path{stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.6s var(--ease)}
+.in .arches path{stroke-dashoffset:0}
+.arches path:nth-child(2){transition-delay:.1s}.arches path:nth-child(3){transition-delay:.2s}.arches path:nth-child(4){transition-delay:.3s}.arches path:nth-child(5){transition-delay:.4s}.arches path:nth-child(6){transition-delay:.5s}.arches path:nth-child(7){transition-delay:.7s}
+@media (max-width:860px){.fGrid{grid-template-columns:minmax(0,1fr)}.arches{max-width:260px;order:-1}}
+
+/* prayer */
+.pGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:start}
+blockquote{margin:28px 0 0;padding:0 0 0 20px;border-left:3px solid var(--lime);font-size:19px;line-height:1.5}
+blockquote footer{margin-top:8px;font-size:14px;font-weight:700;color:var(--lime);letter-spacing:.06em;text-transform:uppercase}
+form.pf{background:rgba(253,246,228,.06);border:1px solid rgba(253,246,228,.14);border-radius:22px;padding:clamp(22px,3vw,34px)}
+.pf label{display:block;font-weight:700;margin:0 0 8px}
+.pf label small{font-weight:500;color:var(--muted-d)}
+.pf input,.pf textarea{width:100%;font:inherit;color:var(--cream);background:rgba(0,0,0,.18);border:1.5px solid rgba(253,246,228,.22);border-radius:12px;padding:14px 16px;margin-bottom:20px;transition:border-color .2s,background .2s}
+.pf textarea{min-height:150px;resize:vertical}
+.pf input:focus,.pf textarea:focus{outline:none;border-color:var(--lime);background:rgba(0,0,0,.28)}
+.pf .btn{width:100%}
+.pf .note{font-size:14px;color:var(--muted-d);margin:14px 0 0}
+.pf .msg{margin:12px 0 0;font-weight:600;color:var(--lime);min-height:1.5em}
+@media (max-width:860px){.pGrid{grid-template-columns:minmax(0,1fr)}}
+
+/* visit */
+.vis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px)}
+.vis dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 28px}
+.vis dt{font-family:var(--disp);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.1em;color:var(--olive);padding-top:4px}
+.vis dd{margin:0;font-size:18px;font-weight:600}
+.vis h3{font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:24px;margin-bottom:12px}
+.vis p{color:var(--muted-l)}
+@media (max-width:860px){.vis{grid-template-columns:minmax(0,1fr)}}
+
+/* follow + footer */
+.soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px;max-width:760px}
+.sl{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;background:rgba(253,246,228,.06);border:1px solid rgba(253,246,228,.12);text-decoration:none;transition:transform .35s var(--ease),border-color .35s,background .35s}
+.sl:hover{transform:translateY(-3px);border-color:var(--lime);background:rgba(253,246,228,.1)}
+.sl svg{width:34px;height:34px;color:var(--lime);flex:none}
+.sl b{display:block;font-size:18px}
+.sl small{color:var(--muted-d);font-size:14px}
+.sl i{margin-left:auto;font-style:normal;font-size:22px;color:var(--lime);transition:transform .3s var(--ease)}
+.sl:hover i{transform:translateX(4px)}
+@media (max-width:600px){.soc{grid-template-columns:minmax(0,1fr)}}
+footer.ft{background:var(--night);padding:90px 0 120px;text-align:center}
+.goal{font-family:var(--disp);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(22px,3.6vw,40px);line-height:1.15}
+.goal b{display:block;color:var(--lime);font-size:clamp(58px,11vw,140px);letter-spacing:.02em;line-height:1}
+.ft .mail{display:inline-block;margin-top:34px;font-weight:700;font-size:18px;text-decoration:none;border-bottom:2px solid var(--lime);padding-bottom:2px}
+.ft .fine{margin-top:40px;font-size:14px;color:var(--muted-d);display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.ft .fine a{text-decoration:none}
+.ft .fine a:hover{color:var(--lime)}
+
+/* sticky mobile CTA */
+.mcta{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:none;transform:translateY(140%);transition:transform .45s var(--ease)}
+.mcta .btn{width:100%;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+body.past:not(.atdates) .mcta{transform:none}
+@media (max-width:900px){.mcta{display:block}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .mark path,.arches path{stroke-dashoffset:0}
+  .hero h1 .ln>span{transform:none}
+  .hero .sub,.hero .acts{opacity:1}
+  .motes,.ripples{display:none}
+  .verse{transition:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 60 70"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 50V20a14 14 0 0 1 28 0v30"/><path d="M8 53V23a14 14 0 0 1 28 0v30"/><path d="M12 56V26a14 14 0 0 1 28 0v30"/><path d="M16 59V29a14 14 0 0 1 28 0v30"/><path d="M20 62V32a14 14 0 0 1 28 0v30"/><path d="M14 56h30M18 60h30M22 64h32"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></g></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M24 12c-5-3-11-4-18-3v28c7-1 13 0 18 3 5-3 11-4 18-3V9c-7-1-13 0-18 3z"/><path d="M24 12v28"/></g></symbol>
+  <symbol id="i-harp" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 42V8c8-2 18 1 24 10L15 42z"/><path d="M18 11v24M23 12v17M28 15v9"/></g></symbol>
+  <symbol id="i-flame" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M24 44c-8 0-13-5-13-12 0-8 8-12 9-21 3 5 6 7 7 12 2-3 2-6 2-9 5 4 9 10 9 18 0 7-6 12-14 12z"/><path d="M24 43c-4 0-6-3-6-6 0-4 4-6 5-10 3 3 7 6 7 10s-2 6-6 6z"/></g></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></g></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor"/></g></symbol>
+</svg>
+
+<a class="btn sm" href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='12px';this.style.top='12px';this.style.zIndex=99" onblur="this.style.left='-9999px'">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="bar">
+    <a class="brand" href="#home" aria-label="The Rehoboth Experience, back to the top">
+      <svg aria-hidden="true" style="color:var(--lime)"><use href="#logo"/></svg>
+      <span><b>THE</b><br>REHOBOTH<br>EXPERIENCE</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#restore">Restore</a>
+      <a href="#vision">Vision</a>
+      <a href="#gatherings">Gatherings</a>
+      <a href="#prayer">Prayer</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="view3d" href="../#immersive" data-view="3d" title="Switch to the immersive 3D experience"><svg aria-hidden="true"><use href="#i-cube"/></svg>3D view</a>
+    <a class="btn sm" href="#gatherings">Save your seat</a>
+    <button class="menuBtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <a href="#restore">Restore</a>
+  <a href="#vision">Vision</a>
+  <a href="#gatherings">Gatherings</a>
+  <a href="#prayer">Prayer</a>
+  <a href="#visit">Visit</a>
+  <a class="btn" href="#gatherings">Save your seat</a>
+  <a class="view3d" href="../#immersive" data-view="3d"><svg aria-hidden="true"><use href="#i-cube"/></svg>Switch to 3D view</a>
+</div>
+
+<main id="main">
+
+<section class="hero" id="home">
+  <div class="ripples" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="motes" id="motes" aria-hidden="true"></div>
+  <div class="heroIn">
+    <svg class="mark" viewBox="0 0 60 70" aria-hidden="true"><g fill="none" stroke="#CDD85F" stroke-width="2.4" stroke-linecap="round"><path d="M4 50V20a14 14 0 0 1 28 0v30"/><path d="M8 53V23a14 14 0 0 1 28 0v30"/><path d="M12 56V26a14 14 0 0 1 28 0v30"/><path d="M16 59V29a14 14 0 0 1 28 0v30"/><path d="M20 62V32a14 14 0 0 1 28 0v30"/><path d="M14 56h30M18 60h30M22 64h32"/></g></svg>
+    <h1><span class="ln"><span>Where His Word</span></span><span class="ln"><span>becomes our <em>wellspring</em></span></span></h1>
+    <p class="sub">An intimate, interdenominational gathering of the Word, worship and prayer. Meeting quarterly from 2027.</p>
+    <div class="acts">
+      <a class="btn" href="#restore">Our first gathering<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn ghost" href="#vision">Read the vision</a>
+    </div>
+  </div>
+  <a class="cue" href="#restore" aria-label="Scroll to the first gathering"><span>Scroll</span><i></i></a>
+</section>
+
+<section class="next sec" id="restore">
+  <div class="wrap nextGrid">
+    <div class="poster rv">
+      <div class="card" id="pcard">
+        <img src="restore-800.jpg" srcset="restore-800.jpg 800w, restore.jpg 1200w" sizes="(max-width:860px) 90vw, 45vw" width="800" height="1000" alt="Restore poster: a shepherd holding a lamb among his sheep, with the words Room to heal, room to rise. This January 2027." loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div>
+      <div class="edition rv"><i></i>The January edition</div>
+      <h2 class="rv" style="--d:.05s">Restore</h2>
+      <p class="tagl rv" style="--d:.1s">Room to heal.<br>Room to rise.</p>
+      <ul class="facts rv" style="--d:.15s">
+        <li><svg aria-hidden="true"><use href="#i-cal"/></svg>Saturday 30 January 2027</li>
+        <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Doors open 5:30pm</li>
+        <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Venue to be announced</li>
+      </ul>
+      <div class="count rv" style="--d:.2s" id="count" aria-live="off" aria-label="Countdown to Restore">
+        <div><b data-u="d">--</b><small>Days</small></div>
+        <div><b data-u="h">--</b><small>Hours</small></div>
+        <div><b data-u="m">--</b><small>Mins</small></div>
+        <div><b data-u="s">--</b><small>Secs</small></div>
+      </div>
+      <div class="row rv" style="--d:.25s" id="restoreActs"></div>
+      <p class="small rv" style="--d:.3s">Free to attend. Children are welcome, and we have plans in place for them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="light sec" id="vision">
+  <div class="wrap vGrid">
+    <div>
+      <p class="kicker rv">Our vision</p>
+      <h2 class="h2 rv" style="--d:.05s">Altars rebuilt. Hearts on fire for God.</h2>
+      <p class="lead rv" style="--d:.1s">We bring believers together, whatever their denomination, into intimate fellowship with God: hearts awakened, spiritual passion rekindled, and a deeper hunger for His presence.</p>
+      <ul class="aims">
+        <li class="rv" style="--d:.15s"><svg aria-hidden="true"><use href="#i-check"/></svg>Restore and rebuild personal and family altars</li>
+        <li class="rv" style="--d:.2s"><svg aria-hidden="true"><use href="#i-check"/></svg>Stir up spiritual fervency</li>
+        <li class="rv" style="--d:.25s"><svg aria-hidden="true"><use href="#i-check"/></svg>Cultivate a renewed hunger for the things of God</li>
+      </ul>
+    </div>
+    <div class="acroWrap">
+      <h3 class="rv">What REHOBOTH stands for</h3>
+      <ul class="acro" id="acro"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="olive sec" id="what">
+  <div class="wrap">
+    <p class="kicker rv">The evening</p>
+    <h2 class="h2 rv" style="--d:.05s">Word. Worship. Prayer.</h2>
+    <p class="lead rv" style="--d:.1s">No performance and no stage. Just an unhurried evening in God's presence, in a hall set out with the warmth of a living room.</p>
+    <div class="pillars">
+      <article class="pill rv" style="--d:.1s"><svg aria-hidden="true"><use href="#i-book"/></svg><h3>The Word</h3><p>A clear, Bible-centred message that leaves you with something to carry home.</p></article>
+      <article class="pill rv" style="--d:.2s"><svg aria-hidden="true"><use href="#i-harp"/></svg><h3>Worship</h3><p>Worship at floor level, among everyone. A fire that lasts beyond the evening.</p></article>
+      <article class="pill rv" style="--d:.3s"><svg aria-hidden="true"><use href="#i-flame"/></svg><h3>Prayer</h3><p>Time to pray, to be prayed for and to receive. Keep the fire burning on the altar.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="light sec" id="gatherings">
+  <div class="wrap">
+    <p class="kicker rv">Save your seat</p>
+    <h2 class="h2 rv" style="--d:.05s">Four Saturdays in 2027</h2>
+    <p class="lead rv" style="--d:.1s">This seat is saved for you. Pick a date, book your place, and come and make yourself at home in His presence. Doors open at 5:30pm.</p>
+    <ol class="dates" id="dates"></ol>
+    <p class="small" id="calMsg" role="status" style="color:var(--muted-l)"></p>
+  </div>
+</section>
+
+<section class="verses sec" aria-label="Scripture">
+  <div class="wrap">
+    <div class="vwrap" id="vwrap">
+      <figure class="verse on" style="margin:0"><q>For now the LORD hath made room for us, and we shall be fruitful in the land.</q><cite>Genesis 26:22</cite></figure>
+      <figure class="verse" style="margin:0"><q>The water that I shall give him shall be in him a well of water springing up into everlasting life.</q><cite>John 4:14</cite></figure>
+      <figure class="verse" style="margin:0"><q>If any man thirst, let him come unto me, and drink.</q><cite>John 7:37</cite></figure>
+    </div>
+    <div class="dots" id="dots" role="group" aria-label="Choose a verse"></div>
+  </div>
+</section>
+
+<section class="light sec" id="fellowship">
+  <div class="wrap fGrid">
+    <div>
+      <p class="kicker rv">Unity and fellowship</p>
+      <h2 class="h2 rv" style="--d:.05s">One body, many churches</h2>
+      <p class="lead rv" style="--d:.1s">The Rehoboth Experience is intentionally interdenominational, bringing believers together around our common faith in Jesus Christ.</p>
+      <p class="lead rv" style="--d:.15s">It is not another church or denomination, and it will never draw you away from your local assembly. It is here to strengthen believers in their walk with God and in the spiritual health of their homes.</p>
+    </div>
+    <svg class="arches rv" viewBox="0 0 60 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M4 50V20a14 14 0 0 1 28 0v30"/><path d="M8 53V23a14 14 0 0 1 28 0v30"/><path d="M12 56V26a14 14 0 0 1 28 0v30"/><path d="M16 59V29a14 14 0 0 1 28 0v30"/><path d="M20 62V32a14 14 0 0 1 28 0v30"/><path d="M14 56h30M18 60h30M22 64h32"/></g></svg>
+  </div>
+</section>
+
+<section class="deep sec" id="prayer">
+  <div class="wrap pGrid">
+    <div>
+      <p class="kicker rv">Prayer</p>
+      <h2 class="h2 rv" style="--d:.05s">Keep the fire burning</h2>
+      <p class="lead rv" style="--d:.1s">Share a prayer point and our prayer team will stand with you in prayer.</p>
+      <blockquote class="rv" style="--d:.15s">“The effectual fervent prayer of a righteous man availeth much.”<footer>James 5:16</footer></blockquote>
+    </div>
+    <form class="pf rv" id="pf" style="--d:.1s" novalidate>
+      <label for="pName">Your name <small>(optional)</small></label>
+      <input id="pName" name="name" autocomplete="name" maxlength="80">
+      <label for="pText">Your prayer point</label>
+      <textarea id="pText" name="prayer" maxlength="2000" required></textarea>
+      <button class="btn" type="submit">Send to the prayer team<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="msg" id="pMsg" role="status"></p>
+      <p class="note">This opens an email to the prayer team, ready to send from your own account.</p>
+    </form>
+  </div>
+</section>
+
+<section class="light sec" id="visit">
+  <div class="wrap">
+    <p class="kicker rv">Plan your visit</p>
+    <h2 class="h2 rv" style="--d:.05s">Come as you are</h2>
+    <div class="vis" style="margin-top:48px">
+      <dl class="rv" style="--d:.1s">
+        <dt>What</dt><dd>An evening of Word, worship and prayer</dd>
+        <dt>When</dt><dd>Quarterly on Saturdays. Doors open at 5:30pm.</dd>
+        <dt>Who</dt><dd>Believers from every church and denomination, and their families</dd>
+        <dt>Where</dt><dd>Venue address to be announced</dd>
+      </dl>
+      <div class="rv" style="--d:.15s">
+        <h3>Why the hall feels like home</h3>
+        <p>We meet in a hall set up with the warmth of a living room, on purpose. When you meet God in a room that looks like your own, you go home knowing your living room can also be a place of prayer, worship and divine encounter.</p>
+        <a class="btn dark" href="#gatherings">See the dates<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="olive sec" id="follow">
+  <div class="wrap">
+    <p class="kicker rv">Between gatherings</p>
+    <h2 class="h2 rv" style="--d:.05s">Keep worshipping with us</h2>
+    <div class="soc">
+      <a class="sl rv" style="--d:.1s" href="https://www.youtube.com/channel/UCNsKuawL2ItJU5bvToeLgjA" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg><span><b>YouTube</b><small>Worship sessions and messages</small></span><i aria-hidden="true">›</i></a>
+      <a class="sl rv" style="--d:.15s" href="https://www.instagram.com/therehobothexperience/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg><span><b>Instagram</b><small>Moments, dates and updates</small></span><i aria-hidden="true">›</i></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <p class="goal rv">Ultimately, the goal is<b>Jesus</b></p>
+    <a class="mail rv" href="mailto:hello@therehobothexperience.org">hello@therehobothexperience.org</a>
+    <div class="fine">
+      <span>© 2027 The Rehoboth Experience</span>
+      <a href="../#immersive" data-view="3d">Switch to the 3D experience</a>
+    </div>
+  </div>
+</footer>
+
+<div class="mcta"><a class="btn" href="#gatherings">Save your seat</a></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VIEW_KEY='rehoboth-view';
+try{localStorage.setItem(VIEW_KEY,'simple')}catch(e){}
+$$('[data-view="3d"]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem(VIEW_KEY,'3d')}catch(e){}}));
+
+/* data shared with the 3D site */
+const EVENTS=[
+ {d:'2027-01-30',url:'https://www.eventbrite.co.uk/e/2007815077947',name:'Restore',line:'Room to heal. Room to rise.'},
+ {d:'2027-04-24',url:'',name:'',line:''},
+ {d:'2027-07-31',url:'',name:'',line:''},
+ {d:'2027-10-23',url:'',name:'',line:''}];
+const ACRO=[['R','Rooted in the Word'],['E','Enlarged by grace'],['H','Home for every soul'],['O','Overflowing with living water'],['B','Built on Christ'],['O','Open doors for all'],['T','Transformed by truth'],['H','His presence, our wellspring']];
+const PRAYER_TO='prayers@therehobothexperience.org';
+const TITLE='The Rehoboth Experience', DESC='An evening of Word, worship and prayer. Doors open at 5:30pm. Where His Word Becomes Our Wellspring.';
+
+/* UK time: these dates are GMT in January, BST in April, July and October */
+const start=e=>{const [y,m,d]=e.d.split('-').map(Number);const bst=m>=4&&m<=10;return new Date(Date.UTC(y,m-1,d,bst?16:17,30))};
+const end=e=>new Date(start(e).getTime()+3*3600e3);
+const stamp=dt=>dt.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+const gcal=e=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(TITLE+(e.name?': '+e.name:''))+'&dates='+stamp(start(e))+'/'+stamp(end(e))+'&details='+encodeURIComponent(DESC+(e.url?'\nBook: '+e.url:''));
+function ics(e){
+  const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Rehoboth Experience//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:rehoboth-'+e.d+'@therehobothexperience.org','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start(e)),'DTEND:'+stamp(end(e)),'SUMMARY:'+TITLE+(e.name?': '+e.name:''),'DESCRIPTION:'+DESC+(e.url?'\\nBook: '+e.url:''),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:The Rehoboth Experience is tomorrow','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='rehoboth-'+e.d+'.ics';document.body.appendChild(a);a.click();a.remove();
+  const m=$('#calMsg');if(m)m.textContent='Calendar file downloaded. Open it to add the gathering to your calendar.';
+}
+const now=Date.now();
+const next=EVENTS.find(e=>start(e).getTime()>now)||null;
+
+/* booking + calendar buttons */
+const arrow='<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+function actions(e,dark){
+  const wrap=document.createElement('div');wrap.className='row';
+  if(e.url){const a=document.createElement('a');a.className='btn sm book'+(dark?' dark':'');a.href=e.url;a.target='_blank';a.rel='noopener';a.innerHTML='Book on Eventbrite'+arrow;wrap.appendChild(a)}
+  const g=document.createElement('a');g.className='btn sm ghost';g.href=gcal(e);g.target='_blank';g.rel='noopener';g.textContent='Google Calendar';wrap.appendChild(g);
+  const i=document.createElement('button');i.type='button';i.className='btn sm ghost';i.textContent='Apple / Outlook';i.addEventListener('click',()=>ics(e));wrap.appendChild(i);
+  return wrap;
+}
+const ra=$('#restoreActs');const jan=EVENTS[0];[...actions(jan,false).children].forEach(c=>ra.appendChild(c));
+
+/* dates list */
+const fmtDay=new Intl.DateTimeFormat('en-GB',{weekday:'long'}), fmtMon=new Intl.DateTimeFormat('en-GB',{month:'short'}), fmtFull=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const list=$('#dates');
+EVENTS.forEach((e,i)=>{
+  const dt=start(e),past=dt.getTime()<now,isNext=next===e;
+  const li=document.createElement('li');li.className='date rv'+(isNext?' isnext':'');li.style.setProperty('--d',(i*.07)+'s');
+  const tag=isNext?'<span class="tagE nx">Next</span>':past?'<span class="tagE tb">Past</span>':(e.url?'':'<span class="tagE tb">Booking soon</span>');
+  li.innerHTML=`<div class="d"><b>${dt.getUTCDate()}</b><small>${fmtMon.format(dt)}</small></div><div><h3>${e.name||'Gathering '+(i+1)}${tag}</h3><p>${fmtFull.format(dt)} · Doors 5:30pm${e.line?' · '+e.line:''}</p></div>`;
+  li.appendChild(actions(e,true));list.appendChild(li);
+});
+
+/* acrostic */
+const ac=$('#acro');
+ACRO.forEach(([l,t],i)=>{const li=document.createElement('li');li.className='rv';li.style.setProperty('--d',(i*.06)+'s');li.innerHTML=`<b>${l}</b><span>${t}</span>`;ac.appendChild(li)});
+
+/* reveal on scroll */
+if(!RM&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  $$('.rv').forEach(el=>io.observe(el));
+}else $$('.rv').forEach(el=>el.classList.add('in'));
+const fg=$('#fellowship .wrap');new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){fg.classList.add('in');o.disconnect()}}),{threshold:.3}).observe(fg);
+
+/* motes */
+if(!RM){const m=$('#motes');for(let i=0;i<22;i++){const d=document.createElement('i');const s=2+Math.random()*4;d.style.cssText=`left:${Math.random()*100}%;--s:${s}px;--t:${12+Math.random()*14}s;--d:${-Math.random()*20}s`;m.appendChild(d)}}
+
+/* header: solid after hero edge, active section, mobile CTA */
+const top=$('#top'), hero=$('#home');
+const onScroll=()=>{const y=scrollY;top.classList.toggle('solid',y>40);document.body.classList.toggle('past',y>hero.offsetHeight*.7)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const links=$$('.nav a');
+const secIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const id=x.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
+['restore','vision','gatherings','prayer','visit'].forEach(id=>secIO.observe(document.getElementById(id)));
+
+new IntersectionObserver(es=>es.forEach(x=>document.body.classList.toggle('atdates',x.isIntersecting)),{threshold:.05}).observe(document.getElementById('gatherings'));
+/* mobile menu */
+const mb=$('#menuBtn');
+const setMenu=o=>{document.body.classList.toggle('menu',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''};
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu')));
+$$('#sheet a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* countdown to the next gathering */
+const cd=$('#count');
+if(next===jan){
+  const last={};const tickCD=()=>{let ms=Math.max(0,start(jan)-Date.now());
+    const v={d:Math.floor(ms/864e5),h:Math.floor(ms/36e5)%24,m:Math.floor(ms/6e4)%60,s:Math.floor(ms/1e3)%60};
+    for(const k in v){const el=cd.querySelector(`[data-u="${k}"]`);const t=k==='d'?String(v[k]):String(v[k]).padStart(2,'0');if(last[k]!==t){el.textContent=t;if(!RM&&last[k]!==undefined){el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick')}last[k]=t}}
+    cd.setAttribute('aria-label',`${v.d} days, ${v.h} hours and ${v.m} minutes until Restore`)};
+  tickCD();setInterval(tickCD,1000);
+}else cd.style.display='none';
+
+/* poster tilt (fine pointers only) */
+const pc=$('#pcard');
+if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  const box=pc.parentElement;
+  box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pc.style.setProperty('--ry',(x*8)+'deg');pc.style.setProperty('--rx',(-y*8)+'deg')});
+  box.addEventListener('pointerleave',()=>{pc.style.setProperty('--ry','0deg');pc.style.setProperty('--rx','0deg')});
+}
+
+/* verse carousel */
+const vs=$$('.verse'), dots=$('#dots');let vi=0,timer=null;
+vs.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Verse '+(i+1)+' of '+vs.length);b.innerHTML='<i></i>';b.addEventListener('click',()=>{show(i);restart()});dots.appendChild(b)});
+function show(i){vi=(i+vs.length)%vs.length;vs.forEach((v,k)=>{v.classList.toggle('on',k===vi);v.setAttribute('aria-hidden',k!==vi)});[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===vi))}
+function restart(){clearInterval(timer);if(!RM)timer=setInterval(()=>show(vi+1),7000)}
+show(0);restart();
+const vw=$('#vwrap');vw.addEventListener('mouseenter',()=>clearInterval(timer));vw.addEventListener('mouseleave',restart);
+
+/* prayer form: opens an email to the prayer team */
+$('#pf').addEventListener('submit',e=>{e.preventDefault();
+  const t=$('#pText').value.trim(),n=$('#pName').value.trim(),m=$('#pMsg');
+  if(!t){m.textContent='Please write your prayer point first.';$('#pText').focus();return}
+  const body=t+(n?'\n\n— '+n:'');
+  location.href='mailto:'+PRAYER_TO+'?subject='+encodeURIComponent('Prayer point')+'&body='+encodeURIComponent(body);
+  m.textContent='Your email app should open with your prayer point ready to send.';
+});
+})();
+</script>
+</body>
+</html>

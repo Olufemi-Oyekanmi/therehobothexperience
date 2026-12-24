@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* view choice: send people who picked the simple view straight there */
+(function(){try{var k='rehoboth-view';if(location.hash==='#immersive'){localStorage.setItem(k,'3d');history.replaceState(null,'',location.pathname+location.search)}else if(localStorage.getItem(k)==='simple'){location.replace('simple/')}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Rehoboth Experience</title>
 <meta name="claude:search" content="An interactive website for an interdenominational gathering of Word, worship and prayer. It opens on a single 3D stone well with COME AND DRINK on its front and a stacked-arch roof; drag to turn it and tap it, or the Come and drink button, to dive in, arriving inside a lamplit 3D hall set up like a living room. Glowing markers on a booth, prayer corner (a prayer point form), sofa (event dates), microphone (YouTube and Instagram links), Bible, prayer corner, coffee table and door open cards about the vision, family altars, worship, the Word and visiting. Cream, lime and deep olive, like a point-and-click storybook scene.">
@@ -48,6 +50,7 @@ button{font:inherit}
 @keyframes sring{to{transform:scale(1.5);opacity:0}}
 @keyframes sdrop{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
 @media (prefers-reduced-motion:reduce){.splash{display:none}}
+.sview{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid rgba(253,246,228,.32);border-radius:999px;background:rgba(22,28,2,.45);color:#FDF6E4;font:600 13px/1 Figtree,system-ui,sans-serif;text-decoration:none;white-space:nowrap}.sview:hover{border-color:#CDD85F;color:#CDD85F}.sview:focus-visible{outline:3px solid #CDD85F;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -94,6 +97,7 @@ body.inside .inw{display:flex}
   <div class="hr">
     <span class="inw"><span class="prog" id="prog">Explored <b>0</b> of 6</span>
     <button class="hb" id="backBtn" type="button" aria-label="Back to the well"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18M8 14h8"/></svg></button></span>
+    <a class="sview" href="simple/" title="A simple, lighter version of the site without 3D">Simple view</a>
     <button class="cta" id="cta" type="button">Save your seat</button>
   </div>
 </header>
