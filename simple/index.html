@@ -302,7 +302,6 @@ body.past:not(.atdates) .mcta{transform:none}
     </a>
     <nav class="nav" aria-label="Sections">
       <a class="home" href="#home" aria-label="Home" title="Home"><svg aria-hidden="true"><use href="#i-home"/></svg></a>
-      <a href="#restore">Restore</a>
       <a href="#vision">Vision</a>
       <a href="#gatherings">Gatherings</a>
       <a href="#prayer">Prayer</a>
@@ -315,7 +314,6 @@ body.past:not(.atdates) .mcta{transform:none}
 </header>
 <div class="sheet" id="sheet" role="dialog" aria-label="Menu">
   <a href="#home"><svg class="hi" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
-  <a href="#restore">Restore</a>
   <a href="#vision">Vision</a>
   <a href="#gatherings">Gatherings</a>
   <a href="#prayer">Prayer</a>
@@ -572,7 +570,7 @@ const onScroll=()=>{const y=scrollY;top.classList.toggle('solid',y>40);document.
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const links=$$('.nav a');
 const secIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const id=x.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
-['home','restore','vision','gatherings','prayer','visit'].forEach(id=>secIO.observe(document.getElementById(id)));
+['home','vision','gatherings','prayer','visit'].forEach(id=>secIO.observe(document.getElementById(id)));
 
 new IntersectionObserver(es=>es.forEach(x=>document.body.classList.toggle('atdates',x.isIntersecting)),{threshold:.05}).observe(document.getElementById('gatherings'));
 /* mobile menu */
