@@ -284,6 +284,10 @@ body.past:not(.atdates) .mcta{transform:none}
 .q[open] summary i::after{transform:rotate(0)}
 .q p{margin:0;padding:0 50px 24px 0;color:var(--muted-d);font-size:17px;line-height:1.6;max-width:64ch;animation:qin .35s var(--ease)}
 @keyframes qin{from{opacity:0;transform:translateY(-6px)}}
+.pill{display:flex;flex-direction:column}
+.pv{margin:24px 0 0;padding:22px 0 0;border:0;border-top:1px solid rgba(205,216,95,.22);background:none}
+.pill .pv p{font-style:italic;color:var(--cream);font-size:16px;line-height:1.55}
+.pv cite{display:block;margin-top:8px;font-style:normal;font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
 </style>
 </head>
 <body>
@@ -404,9 +408,9 @@ body.past:not(.atdates) .mcta{transform:none}
     <h2 class="h2 rv" style="--d:.05s">Word. Worship. Prayer.</h2>
     <p class="lead rv" style="--d:.1s">No performance and no stage. Just an unhurried evening in God's presence, in a hall set out with the warmth of a living room.</p>
     <div class="pillars">
-      <article class="pill rv" style="--d:.1s"><svg aria-hidden="true"><use href="#i-book"/></svg><h3>The Word</h3><p>A clear, Bible-centred message that leaves you with something to carry home.</p></article>
-      <article class="pill rv" style="--d:.2s"><svg aria-hidden="true"><use href="#i-harp"/></svg><h3>Worship</h3><p>Worship at floor level, among everyone. A fire that lasts beyond the evening.</p></article>
-      <article class="pill rv" style="--d:.3s"><svg aria-hidden="true"><use href="#i-flame"/></svg><h3>Prayer</h3><p>Time to pray, to be prayed for and to receive. Keep the fire burning on the altar.</p></article>
+      <article class="pill rv" style="--d:.1s"><svg aria-hidden="true"><use href="#i-book"/></svg><h3>The Word</h3><p>A clear, Bible-centred message that leaves you with something to carry home.</p><blockquote class="pv"><p>“Thy word have I hid in mine heart, that I might not sin against thee.”</p><cite>Psalm 119:11</cite></blockquote></article>
+      <article class="pill rv" style="--d:.2s"><svg aria-hidden="true"><use href="#i-harp"/></svg><h3>Worship</h3><p>Worship at floor level, among everyone. A fire that lasts beyond the evening.</p><blockquote class="pv"><p>“The Father seeketh such to worship him.”</p><cite>John 4:23</cite></blockquote></article>
+      <article class="pill rv" style="--d:.3s"><svg aria-hidden="true"><use href="#i-flame"/></svg><h3>Prayer</h3><p>Time to pray, to be prayed for and to receive. Keep the fire burning on the altar.</p><blockquote class="pv"><p>“Men ought always to pray, and not to faint.”</p><cite>Luke 18:1</cite></blockquote></article>
     </div>
   </div>
 </section>
