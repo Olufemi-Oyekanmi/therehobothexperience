@@ -498,7 +498,7 @@ const IC={vision:'<path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M9 21v-6a3 3 0 
  visit:'<path d="M6 21V4h12v17M3 21h18"/><circle cx="14.5" cy="12.5" r="1"/>'};
 const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 /* Social pages. Paste the full links (https://...) to switch the buttons on. */
-const SOCIAL={youtube:'https://www.youtube.com/channel/UCNsKuawL2ItJU5bvToeLgjA',instagram:'https://www.instagram.com/therehobothexperience/'};
+const SOCIAL={youtube:'https://www.youtube.com/channel/UCNsKuawL2ItJU5bvToeLgjA',instagram:'https://www.instagram.com/therehobothexperience/',tiktok:'https://www.tiktok.com/@therehobothexperience'};
 /* Gathering dates. Paste each Eventbrite link into url to switch on its booking button. */
 const EVENTS=[
  {d:'2027-01-30',url:'https://www.eventbrite.co.uk/e/2007815077947'},
@@ -520,9 +520,9 @@ const SPOTS=[
  {id:'visit',short:'Visit',label:'Entrance',kind:'Plan your visit',p:[1995,-150,435],cam:[1560,-172,425],
   html:`<h2>Welcome</h2><dl><dt>What</dt><dd>An evening of Word, worship and prayer</dd><dt>When</dt><dd>Quarterly on Saturdays. Doors open at 5:30pm.</dd><dt>Who</dt><dd>Everyone is welcome, whatever your church or background, and your family too</dd><dt>Where</dt><dd>Venue address to be announced</dd></dl><p><button type="button" class="evb" id="toDates">See the dates and book</button></p><h3>Why the hall feels like home</h3><p>We meet in a hall set up with the warmth of a living room, on purpose. When you meet God in a room that looks like your own, you go home knowing your living room can also be a place of prayer, worship and divine encounter.</p><p class="note">Add the venue address and contact details before sharing this page.</p>`}
 ];
-function socialHTML(){const yt='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>',ig='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor"/></svg>';
+function socialHTML(){const yt='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>',ig='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor"/></svg>',tt='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.3 5 4.6"/></svg>';
  const tile=(url,ic,t,sub)=>url?`<a class="sl" href="${url}" target="_blank" rel="noopener">${ic}<span><b>${t}</b><small>${sub}</small></span><i aria-hidden="true">›</i></a>`:`<span class="sl off">${ic}<span><b>${t}</b><small>Link coming soon</small></span></span>`;
- return tile(SOCIAL.youtube,yt,'YouTube','Worship sessions and messages')+tile(SOCIAL.instagram,ig,'Instagram','Moments, dates and updates')}
+ return tile(SOCIAL.youtube,yt,'YouTube','Worship sessions and messages')+tile(SOCIAL.instagram,ig,'Instagram','Moments, dates and updates')+tile(SOCIAL.tiktok,tt,'TikTok','Short clips from the gatherings')}
 function eventsHTML(){const today=new Date();today.setHours(0,0,0,0);let nextDone=false;
  return EVENTS.map(ev=>{const [y,m,d]=ev.d.split('-').map(Number),dt=new Date(y,m-1,d),past=dt<today,isNext=!past&&!nextDone;if(isNext)nextDone=true;
   const mon=dt.toLocaleDateString('en-GB',{month:'short'}),full=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
