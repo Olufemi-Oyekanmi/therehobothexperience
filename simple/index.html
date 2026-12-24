@@ -560,7 +560,7 @@ const next=EVENTS.find(e=>start(e).getTime()>now)||null;
 const arrow='<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
 function actions(e,dark){
   const wrap=document.createElement('div');wrap.className='row';
-  if(e.url){const a=document.createElement('a');a.className='btn sm book'+(dark?' dark':'');a.href=e.url;a.target='_blank';a.rel='noopener';a.innerHTML='Book on Eventbrite'+arrow;wrap.appendChild(a)}
+  if(e.url){const a=document.createElement('a');a.className='btn sm book'+(dark?' dark':'');a.href=e.url;a.target='_blank';a.rel='noopener';a.innerHTML='Book a seat'+arrow;wrap.appendChild(a)}
   const g=document.createElement('a');g.className='btn sm ghost';g.href=gcal(e);g.target='_blank';g.rel='noopener';g.textContent='Google Calendar';wrap.appendChild(g);
   const i=document.createElement('button');i.type='button';i.className='btn sm ghost';i.textContent='Apple / Outlook';i.addEventListener('click',()=>ics(e));wrap.appendChild(i);
   return wrap;

@@ -526,7 +526,7 @@ function socialHTML(){const yt='<svg viewBox="0 0 24 24" fill="none" stroke="cur
 function eventsHTML(){const today=new Date();today.setHours(0,0,0,0);let nextDone=false;
  return EVENTS.map(ev=>{const [y,m,d]=ev.d.split('-').map(Number),dt=new Date(y,m-1,d),past=dt<today,isNext=!past&&!nextDone;if(isNext)nextDone=true;
   const mon=dt.toLocaleDateString('en-GB',{month:'short'}),full=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  const btn=past?'':ev.url?`<a class="evb" href="${ev.url}" target="_blank" rel="noopener">Book on Eventbrite</a>`:`<span class="evb off">Booking link coming soon</span>`;
+  const btn=past?'':ev.url?`<a class="evb" href="${ev.url}" target="_blank" rel="noopener">Book a seat</a>`:`<span class="evb off">Booking link coming soon</span>`;
   return `<li class="ev${isNext?' next':''}${past?' past':''}"><div class="evd" aria-hidden="true"><b>${d}</b><span>${mon}</span></div><div class="evi"><strong>${full}</strong><span>Doors open 5:30pm</span>${isNext?'<em class="tag">Next gathering</em>':''}${past?'<em class="tag">Has taken place</em>':''}${btn}</div></li>`}).join('')}
 const W=$('#world'),vp=$('#vp');
 function disk(x,z,r,bg,y){r=Math.max(2,Math.min(r,x-6,1994-x,z-6,1194-z));el(W,'f',2*r,2*r,`translate3d(${x-r}px,${-(y||1)}px,${z-r}px) rotateX(90deg)`,bg,{borderRadius:'50%'})}
@@ -773,7 +773,7 @@ function mountCal(){const m=$('#calMount');if(!m)return;
    cells+='</tr>'}
   const e=evs.find(x=>x.i===CAL.sel),past=e.dt<today,isNext=next&&next.i===e.i;
   const full=e.dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),mon=e.dt.toLocaleDateString('en-GB',{month:'short'});
-  const btn=past?'':e.url?`<a class="evb" href="${e.url}" target="_blank" rel="noopener">Book on Eventbrite</a>`:`<span class="evb off">Booking link coming soon</span>`;
+  const btn=past?'':e.url?`<a class="evb" href="${e.url}" target="_blank" rel="noopener">Book a seat</a>`:`<span class="evb off">Booking link coming soon</span>`;
   m.innerHTML=`<div class="cal"><div class="cchips">${evs.map(x=>`<button type="button" class="cchip" data-j="${x.i}" aria-pressed="${CAL.sel===x.i}">${x.d} ${x.dt.toLocaleDateString('en-GB',{month:'short'})}</button>`).join('')}</div><div class="ch"><button type="button" class="cn" id="cPrev" aria-label="Previous gathering month"${mo<=evMonths[0]?' disabled':''}>‹</button><h3 aria-live="polite">${MONTHS[mo]} 2027</h3><button type="button" class="cn" id="cNext" aria-label="Next gathering month"${mo>=evMonths[evMonths.length-1]?' disabled':''}>›</button></div><table class="cg"><thead><tr>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${cells}</tbody></table></div><div class="cdet${past?' past':''}" id="cdet"><div class="evcol" aria-hidden="true"><div class="evd"><b>${e.d}</b><span>${mon}</span></div><div class="evd evt"><b>5:30</b><span>pm</span></div></div><div class="evi"><strong>${full}</strong><span>Doors open 5:30pm</span>${isNext?'<em class="tag">Next gathering</em>':''}${btn}${past?'':`<div class="addcal"><span>Add to your calendar</span><div class="row"><a class="evb alt" href="${gcalURL(e)}" target="_blank" rel="noopener">Google</a><button type="button" class="evb alt" id="icsBtn">Apple / Outlook</button></div><p class="pfmsg" id="icsMsg" role="status"></p></div>`}</div></div>`;
   const ib=$('#icsBtn');if(ib)ib.onclick=()=>saveICS(e,$('#icsMsg'));
   $('#cPrev').onclick=()=>{const q=evMonths.filter(x=>x<CAL.m);if(q.length)CAL.m=q[q.length-1];draw()};
