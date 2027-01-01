@@ -386,7 +386,7 @@ const PAVE=(()=>{let q=21;const r=()=>(q=q*16807%2147483647)/2147483647,cs=['#b9
  for(let i=0;i<150;i++){const x=r()*520,y=r()*520,rx=16+r()*20,ry=rx*(.6+r()*.3),c=cs[Math.floor(r()*5)];[[0,0],[x<40?520:0,y<40?520:0]].forEach(([ox,oy])=>{o+=`<ellipse cx='${(x+ox).toFixed(1)}' cy='${(y+oy).toFixed(1)}' rx='${rx.toFixed(1)}' ry='${ry.toFixed(1)}' fill='${c}' transform='rotate(${(r()*180).toFixed(0)} ${(x+ox).toFixed(1)} ${(y+oy).toFixed(1)})'/>`})}
  return svgU(`<svg xmlns='http://www.w3.org/2000/svg' width='520' height='520'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .8 0 0 0 -.2'/></filter>${o}<rect width='520' height='520' filter='url(#n)' opacity='.5'/></svg>`)})();
 const GRASS=svgU(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50'>${[[8,48,2,18,2],[16,48,10,10,1],[24,48,24,2,2],[30,48,34,8,1],[38,48,48,4,2],[44,48,52,20,1],[20,48,16,24,1],[34,48,40,18,2]].map(([x,y,tx,ty,k],i)=>`<path d='M${x} ${y}Q${(x+tx)/2+(i%2?-4:4)} ${(y+ty)/2} ${tx} ${ty}Q${(x+tx)/2+(i%2?2:-2)} ${(y+ty)/2+3} ${x+3} ${y}Z' fill='${['#5c7a38','#6f8f40','#7fa04a','#4f6b2f'][i%4]}'/>`).join('')}</svg>`);
-function wcyl(p,x,e,z,r,h,n,bgfn,top){const w=2*r*Math.tan(Math.PI/n)+.8,g=grp(p,`translate3d(${x}px,${-e-h}px,${z}px)`);for(let i=0;i<n;i++){const a=i*360/n,k=.55+.45*Math.max(0,-.4*Math.sin(R(a))+.9*Math.cos(R(a)));el(g,'f',w,h,`rotateY(${a}deg) translate3d(${-w/2}px,0px,${r}px)`,bgfn(k,i))}if(top)el(g,'f',2*r,2*r,`translate3d(${-r}px,0px,${-r}px) rotateX(90deg)`,top,{borderRadius:'50%'});return g}
+function wcyl(p,x,e,z,r,h,n,bgfn,top){if(SMALL)n=Math.max(6,Math.round(n*.67));const w=2*r*Math.tan(Math.PI/n)+.8,g=grp(p,`translate3d(${x}px,${-e-h}px,${z}px)`);for(let i=0;i<n;i++){const a=i*360/n,k=.55+.45*Math.max(0,-.4*Math.sin(R(a))+.9*Math.cos(R(a)));el(g,'f',w,h,`rotateY(${a}deg) translate3d(${-w/2}px,0px,${r}px)`,bgfn(k,i))}if(top)el(g,'f',2*r,2*r,`translate3d(${-r}px,0px,${-r}px) rotateX(90deg)`,top,{borderRadius:'50%'});return g}
 const sf=(url,i,pw,N,h)=>`${url} ${(-i*pw).toFixed(2)}px 0/${(N*pw).toFixed(2)}px ${h}px no-repeat`;
 /* ---- ground: soft shadow, cobbles, grass ---- */
 hdisk(LW,460,-1,'radial-gradient(circle,rgba(212,176,112,.85) 0 36%,rgba(212,176,112,0) 70%)');
@@ -394,14 +394,14 @@ hdisk(LW,330,-1.5,`${PAVE} 0 0/430px 430px`,{WebkitMaskImage:'radial-gradient(ci
 el(LW,'f',540,540,'translate3d(-230px,-2.5px,-310px) rotateX(90deg)','radial-gradient(circle,rgba(40,28,8,.45) 0 34%,rgba(40,28,8,0) 66%)',{borderRadius:'50%'});
 [[28,250,1],[48,262,.8],[96,258,1.1],[140,246,.9],[196,262,1],[236,252,.85],[282,258,1.1],[330,248,.9],[12,300,.8],[150,300,.9],[220,296,.8],[306,300,1]].forEach(([a,rr,s])=>{const g=grp(LW,`rotateY(${a}deg) translate3d(0px,0px,${rr}px)`);[0,90].forEach(b=>el(g,'v',60*s,50*s,`rotateY(${b}deg) translate3d(${-30*s}px,${-50*s}px,0px)`,`${GRASS} center/contain no-repeat`))});
 /* ---- stone base slab, wall, cap ---- */
-{const N=44,r=198,pw=2*r*Math.tan(Math.PI/N),T=stoneTex(Math.round(N*pw),18,1,31,SAND);ring(LW,r,-18,18,N,i=>sf(T,i,pw,N,18),.85)}
+{const N=SMALL?28:44,r=198,pw=2*r*Math.tan(Math.PI/N),T=stoneTex(Math.round(N*pw),18,1,31,SAND);ring(LW,r,-18,18,N,i=>sf(T,i,pw,N,18),.85)}
 hdisk(LW,198,-18,'radial-gradient(circle,#DCC6A0 0 80%,#CDB386 80% 81%,#E1CDA8 81%)');
-{const N=40,r=150,pw=2*r*Math.tan(Math.PI/N),T=stoneTex(Math.round(N*pw),134,5,7,SAND,true);ring(LW,r,-152,134,N,i=>sf(T,i,pw,N,134),1)}
+{const N=SMALL?28:40,r=150,pw=2*r*Math.tan(Math.PI/N),T=stoneTex(Math.round(N*pw),134,5,7,SAND,true);ring(LW,r,-152,134,N,i=>sf(T,i,pw,N,134),1)}
 {const bw=2*151*Math.tan(Math.PI/40),fw=bw+2.4,tw=11*bw;for(let i=-5;i<=5;i++){const f=el(LW,'f',fw,84,`rotateY(${i*9}deg) translate3d(${-fw/2}px,-126px,151px)`,`linear-gradient(#cfc6ad 0 3px,${shade('#FDF6E4',1-.07*Math.abs(i)/5)} 3px calc(100% - 3px),#cfc6ad calc(100% - 3px))`,{overflow:'hidden',boxShadow:'0 0 0 1px rgba(0,0,0,.25)'});
  el(f,'d',tw,84,null,null,{left:(-(i+5)*bw-1.2)+'px',top:'0',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'8px',textAlign:'center',color:'#2F3A00',textShadow:'none'}).innerHTML='<b class="pj">JOHN 7:37</b><span class="pc">Come and drink</span>'}}
-{const N=44,r=160,pw=2*r*Math.tan(Math.PI/N),T=stoneTex(Math.round(N*pw),14,1,53,['#e6d4ac','#efe1bd','#dcc9a0']);ring(LW,r,-166,14,N,i=>sf(T,i,pw,N,14),.9)}
+{const N=SMALL?28:44,r=160,pw=2*r*Math.tan(Math.PI/N),T=stoneTex(Math.round(N*pw),14,1,53,['#e6d4ac','#efe1bd','#dcc9a0']);ring(LW,r,-166,14,N,i=>sf(T,i,pw,N,14),.9)}
 hdisk(LW,160,-166,'radial-gradient(circle,transparent 0 85%,#F1E3C3 85% 88%,#E3CFA6 88%)');
-{const N=36,r=136,pw=2*r*Math.tan(Math.PI/N),T=stoneTex(Math.round(N*pw),72,3,13,['#6b5d43','#5e5139','#76674b'],true,true);inner(LW,r,-166,72,N,i=>`linear-gradient(rgba(10,8,2,.05),rgba(8,10,2,.8) 78%),${sf(T,i,pw,N,72)}`)}
+{const N=SMALL?24:36,r=136,pw=2*r*Math.tan(Math.PI/N),T=stoneTex(Math.round(N*pw),72,3,13,['#6b5d43','#5e5139','#76674b'],true,true);inner(LW,r,-166,72,N,i=>`linear-gradient(rgba(10,8,2,.05),rgba(8,10,2,.8) 78%),${sf(T,i,pw,N,72)}`)}
 /* ---- the water: always turning, always rippling ---- */
 const water=hdisk(LW,137,-132,'radial-gradient(circle at 28% 32%,rgba(140,200,240,.95),transparent 46%),radial-gradient(circle at 72% 62%,rgba(52,120,196,.9),transparent 52%),radial-gradient(circle at 42% 78%,rgba(120,205,225,.85),transparent 44%),radial-gradient(circle at 64% 24%,rgba(190,225,248,.9),transparent 40%),radial-gradient(circle,#D4EBFA 0%,#93C4E8 40%,#4D88C0 74%,#23558C 100%)',{overflow:'hidden'});
 const SW='radial-gradient(circle,transparent 0 24%,#000 52% 92%,transparent)';
@@ -427,7 +427,7 @@ el(water,'wj',274,274,null,null,{display:'flex',flexDirection:'column',alignItem
 const roof=grp(LW);
 const TIM={c:'#6B4C24',front:`${WOODG} 0 0/40px 200px`,back:`${WOODG} 0 0/40px 200px`,side:`linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),${WOODG} 0 0/40px 200px`,top:'#7a5628'};
 box(roof,-182,18,-10,20,300,20,TIM);box(roof,162,18,-10,20,300,20,TIM);
-const K=18;[[-26,'#bfab83'],[0,'#d4c19a'],[26,'#bfab83']].forEach(([z,col])=>{const L=2*172*Math.sin(R(90/K))+2.5;for(let i=0;i<K;i++){const ph=R((i+.5)*180/K);const g=grp(roof,`translate3d(${172*Math.cos(ph)}px,${-318-172*Math.sin(ph)}px,${z}px) rotateZ(${Math.atan2(-Math.cos(ph),-Math.sin(ph))*180/Math.PI}deg)`);box(g,-L/2,-9,-7,L,18,14,col)}});
+const K=SMALL?11:18;[[-26,'#bfab83'],[0,'#d4c19a'],[26,'#bfab83']].forEach(([z,col])=>{const L=2*172*Math.sin(R(90/K))+2.5;for(let i=0;i<K;i++){const ph=R((i+.5)*180/K);const g=grp(roof,`translate3d(${172*Math.cos(ph)}px,${-318-172*Math.sin(ph)}px,${z}px) rotateZ(${Math.atan2(-Math.cos(ph),-Math.sin(ph))*180/Math.PI}deg)`);box(g,-L/2,-9,-7,L,18,14,col)}});
 box(roof,-172,254,-6,344,12,12,{c:'#5A3E1C',front:`${WOODG} 0 0/200px 40px`,back:`${WOODG} 0 0/200px 40px`,side:'#4a3216',top:'#6a4a24'});box(roof,182,256,-3,28,8,6,'#4E3618');box(roof,204,232,-3,6,30,6,'#4E3618');
 [0,90].forEach(b=>el(roof,'v',3,62,`rotateY(${b}deg) translate3d(-1.5px,-254px,0px)`,'repeating-linear-gradient(180deg,#a8884f 0 3px,#7d6232 3px 6px)'));
 wcyl(roof,0,164,0,20,32,12,(k,i)=>`repeating-linear-gradient(90deg,${shade('#9a6c36',k)} 0 6px,${shade('#6d4a22',k)} 6px 7px),${shade('#9a6c36',k)}`,'#4a3216');
@@ -435,16 +435,17 @@ wcyl(roof,0,176,0,21,3,12,k=>shade('#4b4d52',k));wcyl(roof,0,166,0,21,3,12,k=>sh
 
 const goBtn=$('#enter');
 const LS={spin:-28,pitch:17,zoom:0,fy:-252,tgt:0,drag:false};
-let landOn=true,lastSpin=1e9,diving=false;
+let landOn=true,lastSpin=1e9,diving=false,lastLand=0,lastLW='',lastBtn='';
 function landFrame(now){
  if(document.hidden){landOn=false;return}
+ if(SMALL&&!diving&&now-lastLand<30){if(landOn)requestAnimationFrame(landFrame);return}lastLand=now;
  if(!diving&&!LS.drag)LS.tgt=RM?0:16*Math.sin(now/2800);
  if(!diving)LS.spin+=(LS.tgt-LS.spin)*.07;
  const w=innerWidth,h=innerHeight,s=Math.max(.4,Math.min(w/540,(h-290)/600,1.35));
  LW.style.left=w/2+'px';LW.style.top=(h/2+44)+'px';
- LW.style.transform=`translateZ(${LS.zoom}px) scale3d(${s},${s},${s}) rotateX(${-LS.pitch}deg) rotateY(${LS.spin}deg) translate3d(0px,${-LS.fy}px,0px)`;
- {const a=R(LS.spin),t=R(-LS.pitch),X=151*Math.sin(a),Z=151*Math.cos(a),Y=-84-LS.fy,y2=Y*Math.cos(t)-Z*Math.sin(t),z2=Y*Math.sin(t)+Z*Math.cos(t),z3=s*z2+LS.zoom,k=1100/(1100-z3);goBtn.style.transform=`translate(${w/2+s*X*k}px,${h/2+(44+s*y2)*k}px) translate(-50%,-50%)`}
- if(Math.abs(LS.spin-lastSpin)>.05){lastSpin=LS.spin;for(const f of lit){const a=R(f.a+LS.spin),d=-.55*Math.sin(a)+.83*Math.cos(a);f.o.style.opacity=((.6-.52*Math.max(0,d))*f.k).toFixed(3)}}
+ {const tf=`translateZ(${LS.zoom}px) scale3d(${s},${s},${s}) rotateX(${-LS.pitch}deg) rotateY(${LS.spin.toFixed(2)}deg) translate3d(0px,${-LS.fy}px,0px)`;if(tf!==lastLW){LW.style.transform=tf;lastLW=tf}}
+ {const a=R(LS.spin),t=R(-LS.pitch),X=151*Math.sin(a),Z=151*Math.cos(a),Y=-84-LS.fy,y2=Y*Math.cos(t)-Z*Math.sin(t),z2=Y*Math.sin(t)+Z*Math.cos(t),z3=s*z2+LS.zoom,k=1100/(1100-z3);const bt=`translate(${(w/2+s*X*k).toFixed(1)}px,${(h/2+(44+s*y2)*k).toFixed(1)}px) translate(-50%,-50%)`;if(bt!==lastBtn){goBtn.style.transform=bt;lastBtn=bt}}
+ if(Math.abs(LS.spin-lastSpin)>(SMALL?.8:.05)){lastSpin=LS.spin;for(const f of lit){const a=R(f.a+LS.spin),d=-.55*Math.sin(a)+.83*Math.cos(a);f.o.style.opacity=((.6-.52*Math.max(0,d))*f.k).toFixed(3)}}
  if(landOn)requestAnimationFrame(landFrame)}
 requestAnimationFrame(landFrame);
 addEventListener('resize',()=>{fOn||kick()});
@@ -525,7 +526,7 @@ const EVENTS=[
 const ACRO=[['R','Rooted in the Word'],['E','Enlarged by grace'],['H','Home for every soul'],['O','Overflowing with living water'],['B','Built on Christ'],['O','Open doors for all'],['T','Transformed by truth'],['H','His presence, our wellspring']];
 const SPOTS=[
  {id:'vision',short:'Vision',label:'Welcome booth',kind:'Our vision',p:[1840,-150,600],cam:[1480,-185,470],
-  html:`<h2>Altars rebuilt. Hearts on fire for God.</h2><p>The Rehoboth Experience is an intimate, interdenominational gathering centred on the Word, worship and prayer.</p><p>Our vision is to bring believers together, whatever their denomination, into intimate fellowship with God: hearts awakened, spiritual passion rekindled, and a deeper hunger for His presence cultivated.</p><h3>What we are here to do</h3><ul class="list"><li>Restore and rebuild personal and family altars</li><li>Stir up spiritual fervency</li><li>Cultivate a renewed hunger for the things of God</li></ul><h3>What REHOBOTH stands for</h3><ul class="acro">${ACRO.map(([l,t])=>`<li><b>${l}</b><span>${t}</span></li>`).join('')}</ul><h3>Where His Word becomes our wellspring</h3><blockquote>“And he called the name of it Rehoboth; and he said, For now the LORD hath made room for us, and we shall be fruitful in the land.”<footer>Genesis 26:22 (KJV)</footer></blockquote><blockquote>“The water that I shall give him shall be in him a well of water springing up into everlasting life.”<footer>John 4:14 (KJV)</footer></blockquote><blockquote>“In the last day, that great day of the feast, Jesus stood and cried, saying, If any man thirst, let him come unto me, and drink.”<footer><a href="https://www.biblegateway.com/verse/en/John%207%3A37" target="_blank" rel="noopener">John 7:37 (KJV)</a></footer></blockquote><p>Prayer, worship and the study of God’s Word are not only for church services. They belong in our daily lives and in our homes.</p><div class="contact"><h3>Contact the team</h3><p>Questions, or want to serve with us? Write to the Rehoboth team.</p><div class="row"><a class="evb" href="mailto:hello@therehobothexperience.org">Email the team</a><button type="button" class="evb alt" id="copyHello">Copy address</button></div><p class="note"><strong>hello@therehobothexperience.org</strong></p><p class="pfmsg" id="helloMsg" role="status"></p></div><div class="goal">Ultimately, the goal of The Rehoboth Experience is <b>JESUS</b>.</div>`},
+  html:`<h2>Altars rebuilt. Hearts on fire for God.</h2><p>The Rehoboth Experience is an intimate, interdenominational gathering centred on the Word, worship and prayer.</p><p>Our vision is to bring believers together, whatever their denomination, into intimate fellowship with God: hearts awakened, spiritual passion rekindled, and a deeper hunger for His presence cultivated.</p><h3>What we are here to do</h3><ul class="list"><li>Restore and rebuild personal and family altars</li><li>Stir up spiritual fervency</li><li>Cultivate a renewed hunger for the things of God</li></ul><ul class="acro">${ACRO.map(([l,t])=>`<li><b>${l}</b><span>${t}</span></li>`).join('')}</ul><h3>Where His Word becomes our wellspring</h3><blockquote>“And he called the name of it Rehoboth; and he said, For now the LORD hath made room for us, and we shall be fruitful in the land.”<footer>Genesis 26:22 (KJV)</footer></blockquote><blockquote>“The water that I shall give him shall be in him a well of water springing up into everlasting life.”<footer>John 4:14 (KJV)</footer></blockquote><blockquote>“In the last day, that great day of the feast, Jesus stood and cried, saying, If any man thirst, let him come unto me, and drink.”<footer><a href="https://www.biblegateway.com/verse/en/John%207%3A37" target="_blank" rel="noopener">John 7:37 (KJV)</a></footer></blockquote><p>Prayer, worship and the study of God’s Word are not only for church services. They belong in our daily lives and in our homes.</p><div class="contact"><h3>Contact the team</h3><p>Questions, or want to serve with us? Write to the Rehoboth team.</p><div class="row"><a class="evb" href="mailto:hello@therehobothexperience.org">Email the team</a><button type="button" class="evb alt" id="copyHello">Copy address</button></div><p class="note"><strong>hello@therehobothexperience.org</strong></p><p class="pfmsg" id="helloMsg" role="status"></p></div><div class="goal">Ultimately, the goal of The Rehoboth Experience is <b>JESUS</b>.</div>`},
  {id:'seat',short:'Your seat',label:'Your seat',kind:'Save your seat',p:[810,-95,672],cam:[810,-215,400],
   html:`<h2>Gatherings in 2027</h2><p class="lead">This seat is saved for you. Pick a date and come and make yourself at home in His presence.</p><div id="calMount"></div><p class="note">Every gathering is on a Saturday. Doors open at 5:30pm.</p>`},
  {id:'worship',short:'Worship',label:'Microphone',kind:'Worship',p:[880,-165,1081],cam:[880,-175,800],
@@ -548,7 +549,7 @@ function eventsHTML(){const today=new Date();today.setHours(0,0,0,0);let nextDon
 const W=$('#world'),vp=$('#vp');
 function disk(x,z,r,bg,y){r=Math.max(2,Math.min(r,x-6,1994-x,z-6,1194-z));el(W,'f',2*r,2*r,`translate3d(${x-r}px,${-(y||1)}px,${z-r}px) rotateX(90deg)`,bg,{borderRadius:'50%'})}
 function rect(x,z,w,d,bg,y,ex){el(W,'f',w,d,`translate3d(${x}px,${-(y||1)}px,${z}px) rotateX(90deg)`,bg,ex)}
-const H=300,FAC=SMALL?8:12;
+const H=300,FAC=SMALL?6:12;
 
 /* ---- textures ---- */
 const NOISE=svgU(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0 0 0 -.12'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`);
@@ -585,7 +586,7 @@ const FSH=[],FGL=[];
 const shad=(cx,cz,rx,rz,a)=>{rx=Math.max(2,Math.min(rx,cx-6,1994-cx));rz=Math.max(2,Math.min(rz,cz-6,1194-cz));a=a||.5;FSH.push(`radial-gradient(${(1.414*rx).toFixed(0)}px ${(1.414*rz).toFixed(0)}px at ${cx}px ${cz}px,rgba(0,0,0,${a}) 0%,rgba(0,0,0,${(a*.55).toFixed(3)}) 42%,rgba(0,0,0,0) 72%)`)};
 const glow=(x,z,r,a)=>{r=Math.max(2,Math.min(r,x-6,1994-x,z-6,1194-z));FGL.push(`radial-gradient(circle ${(1.414*r).toFixed(0)}px at ${x}px ${z}px,rgba(255,184,96,${a}) 0%,rgba(255,170,80,${(a*.35).toFixed(3)}) 42%,rgba(255,170,80,0) 70%)`)};
 const rb=(r,ins)=>({borderRadius:r+'px',boxShadow:`inset 0 0 ${ins||10}px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.12)`});
-function cyl(p,x,e,z,r,h,col,o){o=o||{};const n=o.n||FAC,side=2*r*Math.tan(Math.PI/n)+.9,g=grp(p,`translate3d(${x}px,${-e-h}px,${z}px)`);
+function cyl(p,x,e,z,r,h,col,o){o=o||{};const n=o.n?(SMALL?Math.max(4,Math.round(o.n*.7)):o.n):FAC,side=2*r*Math.tan(Math.PI/n)+.9,g=grp(p,`translate3d(${x}px,${-e-h}px,${z}px)`);
  for(let i=0;i<n;i++){const a=i*360/n,nx=Math.sin(R(a)),nz=Math.cos(R(a)),k=.5+.5*Math.max(0,-.45*nx+.89*nz),bg=o.tex?o.tex(k,i):`linear-gradient(${shade(col,k*1.12)},${shade(col,k*.9)})`;
   el(g,'f',side,h,`rotateY(${a}deg) translate3d(${-side/2}px,0px,${r}px)`,bg,o.ex)}
  if(o.top!==null)el(g,'f',2*r,2*r,`translate3d(${-r}px,0px,${-r}px) rotateX(90deg)`,o.top||shade(col,1.12),{borderRadius:'50%'});return g}
@@ -729,17 +730,18 @@ dock.innerHTML=SPOTS.map((s,i)=>`<button type="button" data-i="${i}">${icon(s.id
 let pend=-1;const go=i=>{if(body.classList.contains('inside'))open(i);else{pend=i;enter()}};
 dock.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go(+b.dataset.i));
 $('#cta').onclick=()=>go(SPOTS.findIndex(x=>x.id==='seat'));
-let fOn=false;function kick(){if(!fOn&&!document.hidden&&body.classList.contains('inside')){fOn=true;requestAnimationFrame(frame)}}
+let fOn=false,lastV=0,lastW='';function kick(){if(!fOn&&!document.hidden&&body.classList.contains('inside')){fOn=true;requestAnimationFrame(frame)}}
 function frame(now){
+ if(SMALL&&!to&&now-lastV<30&&Math.abs(lookT-look)>.02){requestAnimationFrame(frame);return}const dtk=SMALL&&lastV?Math.min(3,(now-lastV)/16.7):1;lastV=now;
  if(to){const u=Math.min(1,(now-t0)/dur),k=ease(u);for(const key in to)cam[key]=from[key]+(to[key]-from[key])*k;if(u>=1)to=null}
- look+=(lookT-look)*.1;
+ look+=(lookT-look)*(1-Math.pow(.9,dtk));
  const w=vp.clientWidth,h=vp.clientHeight,P=Math.max(320,w*.62),yaw=cam.yaw+look,pitch=cam.pitch;
- vp.style.perspective=P+'px';W.style.left=w/2+'px';W.style.top=h/2+'px';
- W.style.transform=`translateZ(${P}px) rotateX(${-pitch}deg) rotateY(${-yaw}deg) translate3d(${-cam.x}px,${-cam.y}px,${-cam.z}px)`;
+ const wk=`translateZ(${P}px) rotateX(${(-pitch).toFixed(2)}deg) rotateY(${(-yaw).toFixed(2)}deg) translate3d(${(-cam.x).toFixed(1)}px,${(-cam.y).toFixed(1)}px,${(-cam.z).toFixed(1)}px)`;
+ if(wk!==lastW){lastW=wk;vp.style.perspective=P+'px';W.style.left=w/2+'px';W.style.top=h/2+'px';W.style.transform=wk}
  const cy=Math.cos(R(-yaw)),sy=Math.sin(R(-yaw)),cp=Math.cos(R(-pitch)),sp=Math.sin(R(-pitch));
  SPOTS.forEach((s,i)=>{const x=s.p[0]-cam.x,y=s.p[1]-cam.y,z=s.p[2]-cam.z,x1=x*cy+z*sy,z1=-x*sy+z*cy,y2=y*cp-z1*sp,z2=y*sp+z1*cp;
   const sx=w/2+x1*P/-z2,sy2=h/2+y2*P/-z2,ok=-z2>40&&sx>12&&sx<w-12&&sy2>110&&sy2<h-60;
-  s.btn.style.transform=`translate(${sx}px,${sy2}px)`;s.btn.style.visibility=ok?'visible':'hidden';s.btn.classList.toggle('on',i===active)});
+  const bt=`translate(${sx.toFixed(1)}px,${sy2.toFixed(1)}px)`,vis=ok?'visible':'hidden';if(s._t!==bt){s.btn.style.transform=bt;s._t=bt}if(s._v!==vis){s.btn.style.visibility=vis;s._v=vis}if(s._a!==(i===active)){s.btn.classList.toggle('on',i===active);s._a=i===active}});
  if(body.classList.contains('inside')&&!document.hidden&&(to||vdrag||Math.abs(lookT-look)>.02))requestAnimationFrame(frame);else fOn=false}
 vp.addEventListener('pointerdown',e=>{if(e.target.closest('.hs'))return;vdrag={x:e.clientX,l:lookT};kick();vp.setPointerCapture(e.pointerId)});
 vp.addEventListener('pointermove',e=>{if(vdrag){lookT=Math.max(-40,Math.min(40,vdrag.l+(e.clientX-vdrag.x)*.12));kick()}});
@@ -837,9 +839,10 @@ function goVenue(){landOn=false;venueEl.style.display='block';void venueEl.offse
 function leave(e){if(e)e.preventDefault();if(!body.classList.contains('inside'))return;active=-1;landEl.style.display='';void landEl.offsetWidth;body.classList.remove('open','inside');setTimeout(()=>{if(!body.classList.contains('inside'))venueEl.style.display='none'},900);
  Object.assign(LS,{spin:-30,pitch:17,zoom:0,fy:-252,tgt:0});roof.style.visibility='visible';lastSpin=1e9;if(!landOn){landOn=true;requestAnimationFrame(landFrame)}window.startMotes&&window.startMotes();if(KB)$('#enter').focus({preventScroll:true})}
 $('#enter').onclick=enter;
-{const cv=$('#motes'),cx=cv.getContext('2d');let W2=0,H2=0,M=[];const rs=()=>{const r=Math.min(devicePixelRatio||1,SMALL?1.5:2);W2=cv.clientWidth;H2=cv.clientHeight;cv.width=W2*r;cv.height=H2*r;cx.setTransform(r,0,0,r,0,0);M=Array.from({length:Math.round(Math.min(SMALL?28:70,W2/16))},()=>({x:Math.random()*W2,y:Math.random()*H2,r:.8+Math.random()*2.2,v:.15+Math.random()*.45,p:Math.random()*6.3,c:Math.random()<.7?'205,216,95':'253,246,228'}))};
+{const cv=$('#motes'),cx=cv.getContext('2d');let W2=0,H2=0,M=[];const rs=()=>{const r=Math.min(devicePixelRatio||1,SMALL?1.5:2);W2=cv.clientWidth;H2=cv.clientHeight;cv.width=W2*r;cv.height=H2*r;cx.setTransform(r,0,0,r,0,0);M=Array.from({length:Math.round(Math.min(SMALL?18:70,W2/16))},()=>({x:Math.random()*W2,y:Math.random()*H2,r:.8+Math.random()*2.2,v:.15+Math.random()*.45,p:Math.random()*6.3,c:Math.random()<.7?'205,216,95':'253,246,228'}))};
  rs();addEventListener('resize',rs);
- const dr=t=>{cx.clearRect(0,0,W2,H2);for(const m of M){if(!RM){m.y-=m.v;m.x+=Math.sin(t/1800+m.p)*.25;if(m.y<-6){m.y=H2+6;m.x=Math.random()*W2}}const a=.25+.45*Math.abs(Math.sin(t/1500+m.p));const g=cx.createRadialGradient(m.x,m.y,0,m.x,m.y,m.r*5);g.addColorStop(0,`rgba(${m.c},${a})`);g.addColorStop(1,`rgba(${m.c},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(m.x,m.y,m.r*5,0,6.3);cx.fill()}
+ const SPR={};const spr=c=>{if(SPR[c])return SPR[c];const s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,`rgba(${c},1)`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(0,0,64,64);return SPR[c]=s};let lastM=0;
+ const dr=t=>{if(SMALL&&t-lastM<30){if(!RM&&!body.classList.contains('inside')&&!document.hidden)requestAnimationFrame(dr);else motesOn=false;return}lastM=t;cx.clearRect(0,0,W2,H2);for(const m of M){if(!RM){m.y-=m.v*(SMALL?2:1);m.x+=Math.sin(t/1800+m.p)*.25;if(m.y<-6){m.y=H2+6;m.x=Math.random()*W2}}cx.globalAlpha=.25+.45*Math.abs(Math.sin(t/1500+m.p));const R5=m.r*5;cx.drawImage(spr(m.c),m.x-R5,m.y-R5,R5*2,R5*2)}cx.globalAlpha=1;
   if(!RM&&!body.classList.contains('inside')&&!document.hidden)requestAnimationFrame(dr);else motesOn=false};
  var motesOn=true;window.startMotes=()=>{if(!motesOn){motesOn=true;requestAnimationFrame(dr)}};requestAnimationFrame(dr)}
 $('#backBtn').onclick=leave;$('#home').onclick=leave;
