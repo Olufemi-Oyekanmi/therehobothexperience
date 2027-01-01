@@ -551,7 +551,7 @@ const TITLE='The Rehoboth Experience', DESC='An evening of Word, worship and pra
 
 /* UK time: these dates are GMT in January, BST in April, July and October */
 const start=e=>{const [y,m,d]=e.d.split('-').map(Number);const bst=m>=4&&m<=10;return new Date(Date.UTC(y,m-1,d,bst?16:17,30))};
-const end=e=>new Date(start(e).getTime()+3*3600e3);
+const end=e=>new Date(start(e).getTime()+3.5*3600e3);
 const stamp=dt=>dt.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
 const gcal=e=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(TITLE+(e.name?': '+e.name:''))+'&dates='+stamp(start(e))+'/'+stamp(end(e))+'&details='+encodeURIComponent(DESC+(e.url?'\nBook: '+e.url:''));
 function ics(e){

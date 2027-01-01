@@ -745,7 +745,7 @@ $('#cardBody').addEventListener('click',e=>{if(e.target.closest('#toDates'))open
 /* ---------- add to calendar (doors 5:30pm UK time, assumed 3 hours) ---------- */
 function ukUTC(y,mo,d,h,mi){let t=Date.UTC(y,mo,d,h,mi);const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date(t)),H=+f.find(x=>x.type==='hour').value,M=+f.find(x=>x.type==='minute').value;return new Date(t-((H-h)*60+(M-mi))*60000)}
 const stamp=dt=>dt.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-function evTimes(e){const a=ukUTC(e.y,e.mo,e.d,17,30);return [a,new Date(a.getTime()+3*3600000)]}
+function evTimes(e){const a=ukUTC(e.y,e.mo,e.d,17,30);return [a,new Date(a.getTime()+3.5*3600000)]}
 const EV_TITLE='The Rehoboth Experience',EV_DESC='An evening of Word, worship and prayer. Doors open at 5:30pm. Where His Word Becomes Our Wellspring.';
 function gcalURL(e){const [a,b]=evTimes(e);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(EV_TITLE)+'&dates='+stamp(a)+'/'+stamp(b)+'&details='+encodeURIComponent(EV_DESC+(e.url?'\nBook: '+e.url:''))}
 async function saveICS(e,msg){const [a,b]=evTimes(e);
