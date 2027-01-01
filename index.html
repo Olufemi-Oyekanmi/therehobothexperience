@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* view choice: send people who picked the simple view straight there */
-(function(){if(location.hostname.indexOf('timer.')===0){location.replace('/timer/');return}try{var k='rehoboth-view';if(location.hash==='#immersive'){localStorage.setItem(k,'3d');history.replaceState(null,'',location.pathname+location.search)}else if(localStorage.getItem(k)==='simple'){location.replace('simple/')}}catch(e){}})();</script>
+(function(){if(location.hostname.indexOf('timer.')===0){location.replace('/timer/');return}try{var k='rehoboth-view';if(location.hash==='#immersive'){localStorage.setItem(k,'3d');history.replaceState(null,'',location.pathname+location.search)}else{var v=localStorage.getItem(k),mob=/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(matchMedia('(pointer:coarse)').matches&&matchMedia('(max-width:1024px)').matches);if(v==='simple'||(!v&&mob)){location.replace('simple/'+location.search)}}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Where His Word becomes our wellspring. An evening of the Word, worship and prayer in Hull. Open to everyone. Restore: Saturday 30 January 2027, doors 5:30pm.">
 <meta property="og:type" content="website">
