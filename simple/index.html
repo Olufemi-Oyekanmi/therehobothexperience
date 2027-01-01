@@ -473,7 +473,7 @@ body.past:not(.atdates) .mcta{transform:none}
       <textarea id="pText" name="prayer" maxlength="2000" required></textarea>
       <button class="btn" type="submit">Send to the prayer team<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       <p class="msg" id="pMsg" role="status"></p>
-      <p class="note">This opens an email to the prayer team, ready to send from your own account.</p>
+      <p class="note">No sign-in needed. Leave your name blank to stay anonymous. Your prayer point goes to the prayer team only.</p>
     </form>
   </div>
 </section>
@@ -650,7 +650,7 @@ show(0);restart();
 const vw=$('#vwrap');vw.addEventListener('mouseenter',()=>clearInterval(timer));vw.addEventListener('mouseleave',restart);
 
 /* prayer form: sends straight to the prayer team when PRAYER_KEY is set, otherwise opens an email */
-const PRAYER_KEY='';
+const PRAYER_KEY='d00e0f7f-3e3c-44b5-ad24-51a48f860238';
 if(PRAYER_KEY){const nt=document.querySelector('#pf .note');if(nt)nt.textContent='No sign-in needed. Leave your name blank to stay anonymous. Your prayer point goes to the prayer team only.'}
 $('#pf').addEventListener('submit',async e=>{e.preventDefault();
   const t=$('#pText').value.trim(),n=$('#pName').value.trim(),m=$('#pMsg'),btn=$('#pf button');

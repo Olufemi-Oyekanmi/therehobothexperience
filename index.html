@@ -800,7 +800,7 @@ function mountCal(){const m=$('#calMount');if(!m)return;
 /* ---------- prayer points: no sign-in, name optional, sent to the prayer team's inbox ---------- */
 const PRAYER_TO='prayers@therehobothexperience.org';
 /* Web3Forms access key for prayers@ (public by design). Empty = the form hands over an email instead. */
-const PRAYER_KEY='';
+const PRAYER_KEY='d00e0f7f-3e3c-44b5-ad24-51a48f860238';
 const PRAYER_ENDPOINT=PRAYER_KEY?'https://api.web3forms.com/submit':'';
 const PR={draftName:'',draftText:'',mode:'form'};
 const withTimeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
