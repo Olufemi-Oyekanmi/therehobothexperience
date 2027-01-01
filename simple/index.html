@@ -380,7 +380,7 @@ body.past:not(.atdates) .mcta{transform:none}
       <ul class="facts rv" style="--d:.15s">
         <li><svg aria-hidden="true"><use href="#i-cal"/></svg>Saturday 30 January 2027</li>
         <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Doors open 5:30pm</li>
-        <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Venue to be announced</li>
+        <li><svg aria-hidden="true"><use href="#i-pin"/></svg><a href="https://www.google.com/maps/search/?api=1&amp;query=Kingswood+Community+Centre+Ashcombe+Road+Hull+HU7+3DD" target="_blank" rel="noopener" style="color:inherit">Kingswood Community Centre, Hull HU7 3DD</a></li>
       </ul>
       <div class="count rv" style="--d:.2s" id="count" aria-live="off" aria-label="Countdown to Restore">
         <div><b data-u="d">--</b><small>Days</small></div>
@@ -487,7 +487,7 @@ body.past:not(.atdates) .mcta{transform:none}
         <dt>What</dt><dd>An evening of Word, worship and prayer</dd>
         <dt>When</dt><dd>Quarterly on Saturdays. Doors open at 5:30pm.</dd>
         <dt>Who</dt><dd>Everyone is welcome, whatever your church or background, and your family too</dd>
-        <dt>Where</dt><dd>Venue address to be announced</dd>
+        <dt>Where</dt><dd>Kingswood Community Centre<br>Ashcombe Road, Kingswood Retail Park<br>Hull HU7 3DD<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Kingswood+Community+Centre+Ashcombe+Road+Hull+HU7+3DD" target="_blank" rel="noopener">Get directions</a></dd>
       </dl>
       <div class="rv" style="--d:.15s">
         <a class="btn dark" href="#gatherings">See the dates<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -505,7 +505,7 @@ body.past:not(.atdates) .mcta{transform:none}
       <details class="q rv" style="--d:0.04s"><summary>Do I need to book?<i aria-hidden="true"></i></summary><p>Please book a free place on Eventbrite. It helps us get the room and seating ready for everyone. Booking is open for January now, and the other dates will follow.</p></details>
       <details class="q rv" style="--d:0.08s"><summary>Can I bring my children?<i aria-hidden="true"></i></summary><p>Yes. Children are very welcome, and we have plans in place for them so the whole family can take part.</p></details>
       <details class="q rv" style="--d:0.12s"><summary>What time does it start?<i aria-hidden="true"></i></summary><p>Doors open at 5:30pm. Come a little early to settle in and find a seat.</p></details>
-      <details class="q rv" style="--d:0.16s"><summary>Where is it?<i aria-hidden="true"></i></summary><p>The venue address will be announced soon. We'll post it here and on Instagram as soon as it's confirmed.</p></details>
+      <details class="q rv" style="--d:0.16s"><summary>Where is it?<i aria-hidden="true"></i></summary><p>Kingswood Community Centre, Ashcombe Road, Kingswood Retail Park, Hull HU7 3DD. <a href="https://www.google.com/maps/search/?api=1&amp;query=Kingswood+Community+Centre+Ashcombe+Road+Hull+HU7+3DD" target="_blank" rel="noopener">Get directions</a>.</p></details>
       <details class="q rv" style="--d:0.20s"><summary>What happens on the evening?<i aria-hidden="true"></i></summary><p>An evening of the Word, worship and prayer: time in Scripture, sung worship, and space to pray together.</p></details>
       <details class="q rv" style="--d:0.24s"><summary>I go to a different church. Is it for me?<i aria-hidden="true"></i></summary><p>Yes. The Rehoboth Experience is interdenominational and open to everyone, whatever your church or background. Bring your family and friends too.</p></details>
       <details class="q rv" style="--d:0.24s"><summary>How often do you meet?<i aria-hidden="true"></i></summary><p>Four Saturdays in 2027: 30 January, 24 April, 31 July and 23 October.</p></details>
@@ -562,9 +562,9 @@ const TITLE='The Rehoboth Experience', DESC='An evening of Word, worship and pra
 const start=e=>{const [y,m,d]=e.d.split('-').map(Number);const bst=m>=4&&m<=10;return new Date(Date.UTC(y,m-1,d,bst?16:17,30))};
 const end=e=>new Date(start(e).getTime()+3.5*3600e3);
 const stamp=dt=>dt.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-const gcal=e=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(TITLE+(e.name?': '+e.name:''))+'&dates='+stamp(start(e))+'/'+stamp(end(e))+'&details='+encodeURIComponent(DESC+(e.url?'\nBook: '+e.url:''));
+const gcal=e=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(TITLE+(e.name?': '+e.name:''))+'&dates='+stamp(start(e))+'/'+stamp(end(e))+'&details='+encodeURIComponent(DESC+(e.url?'\nBook: '+e.url:''))+'&location='+encodeURIComponent('Kingswood Community Centre, Ashcombe Road, Kingswood Retail Park, Hull HU7 3DD');
 function ics(e){
-  const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Rehoboth Experience//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:rehoboth-'+e.d+'@therehobothexperience.org','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start(e)),'DTEND:'+stamp(end(e)),'SUMMARY:'+TITLE+(e.name?': '+e.name:''),'DESCRIPTION:'+DESC+(e.url?'\\nBook: '+e.url:''),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:The Rehoboth Experience is tomorrow','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Rehoboth Experience//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:rehoboth-'+e.d+'@therehobothexperience.org','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start(e)),'DTEND:'+stamp(end(e)),'SUMMARY:'+TITLE+(e.name?': '+e.name:''),'LOCATION:Kingswood Community Centre\\, Ashcombe Road\\, Kingswood Retail Park\\, Hull HU7 3DD','DESCRIPTION:'+DESC+(e.url?'\\nBook: '+e.url:''),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:The Rehoboth Experience is tomorrow','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='rehoboth-'+e.d+'.ics';document.body.appendChild(a);a.click();a.remove();
   const m=$('#calMsg');if(m)m.textContent='Calendar file downloaded. Open it to add the gathering to your calendar.';
 }
